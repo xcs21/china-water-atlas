@@ -82,10 +82,18 @@
   <section id="charts" aria-label="统计图表">
     <div class="chd">
       <span class="cttl">统计图表</span>
-      <span class="csub" id="chSub"></span>
-      <button class="mini" id="chToggle" aria-expanded="true" aria-controls="chGrid">收起</button>
+      <div class="chtabs" role="tablist" aria-label="图表主题">
+        <button class="chtab on" id="tabStock" type="button" role="tab" aria-selected="true" aria-controls="stockGrid">存量与结构</button>
+        <button class="chtab" id="tabAtlas" type="button" role="tab" aria-selected="false" aria-controls="chGrid">县域图集</button>
+      </div>
+      <span class="csub" id="chSub">全国统计公报口径 · 不随地图筛选联动</span>
+      <button class="mini" id="chToggle" aria-expanded="true" aria-controls="stockGrid chGrid">收起</button>
     </div>
-    <div class="cgrid" id="chGrid">
+    <div class="sgrid" id="stockGrid" role="tabpanel" aria-labelledby="tabStock">
+      <div id="stock" class="stock-grid"></div>
+      <div class="stock-src">数据来自水利部《全国水利发展统计公报》2013、2016、2017，《2025年全国水利建设统计分析》，2026 年全国水利工作会议，以及 2021—2026 年度除险加固项目责任人名单（图集汇总）。小型水库数据由总数减大型、中型得出。</div>
+    </div>
+    <div class="cgrid" id="chGrid" role="tabpanel" aria-labelledby="tabAtlas" hidden>
       <div class="cbox">
         <div class="clab"><b>折线图 · 有年份记录年度趋势</b><span id="chLineN"></span></div>
         <div id="chLine" class="csvg"></div>
@@ -201,6 +209,8 @@ addEventListener("unhandledrejection",function(e){var r=e.reason||{};document.ge
 <script src="data/summary.js"></script>
 <script src="data/provs.js"></script>
 <script src="data/minglu_meta.js"></script>
+<script src="data/stock.js"></script>
+<script src="stock-charts.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

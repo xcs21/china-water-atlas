@@ -3,6 +3,7 @@
 (function () {
 "use strict";
 const W = window.WQD, $ = s => document.querySelector(s);
+let chartTab = "stock";
 
 /* ---------------- 颜色工具 ---------------- */
 const hx = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
@@ -1090,6 +1091,7 @@ function winC(c, full) {
 }
 function winNev(c, full) { return winC(c, full).nev; }
 function renderCharts() {
+  if (chartTab !== "atlas") return;
   const sub = $("#chSub");
   if (!sub || !$("#chLine")) return;
   const nm = focusName();
@@ -1592,6 +1594,32 @@ function initUI() {
     /* 图表在地图上方：收起后页面变短，地图尺寸不变，只需让 Leaflet 复核一次容器 */
     setTimeout(() => map.invalidateSize({ animate: false }), 50);
   };
+  const tabStock = $("#tabStock"), tabAtlas = $("#tabAtlas");
+  function setChartTab(name) {
+    chartTab = name === "atlas" ? "atlas" : "stock";
+    const isStock = chartTab === "stock";
+    for (const [el, on] of [[tabStock, isStock], [tabAtlas, !isStock]]) {
+      if (!el) continue;
+      el.classList.toggle("on", on);
+      el.setAttribute("aria-selected", String(on));
+    }
+    const sg = $("#stockGrid"), cg = $("#chGrid"), c = $("#charts");
+    if (sg) sg.hidden = !isStock;
+    if (cg) cg.hidden = isStock;
+    if (c && c.classList.contains("min")) {
+      c.classList.remove("min");
+      if (cht) { cht.textContent = "收起"; cht.setAttribute("aria-expanded", "true"); }
+    }
+    if (isStock) {
+      const sub = $("#chSub");
+      if (sub) sub.textContent = "全国统计公报口径 · 不随地图筛选联动";
+    } else {
+      renderCharts();
+    }
+    setTimeout(() => map.invalidateSize({ animate: false }), 50);
+  }
+  if (tabStock) tabStock.onclick = () => setChartTab("stock");
+  if (tabAtlas) tabAtlas.onclick = () => setChartTab("atlas");
 
   /* 搜索：县 / 区（按记录数排序）+ 地级市 / 省（直接聚焦），支持 ↑↓ 选择、Enter 确认、Esc 关闭。
      原来只匹配县名，输入「湖南」「长沙」只会得到一句「未匹配到县级单元」。 */
@@ -2313,5 +2341,6 @@ if (window.ResizeObserver) {
     }, 160);
   }).observe($("#stage"));
 }
+if (window.WQStock) window.WQStock.render($("#stock"));
 boot();
 })();
