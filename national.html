@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全国水利建设总览 · 1949—2026</title>
+<link rel="stylesheet" href="national.css">
+</head>
+<body>
+<div class="stage">
+  <header class="hd">
+    <div class="hd-row">
+      <h1>全国水利建设总览 <span class="dot">·</span> <span class="num">1949—2026</span></h1>
+      <a class="back" href="index.html">返回县域地图</a>
+    </div>
+    <p class="caliber">数据来自公开名录、维基数据与地方文件逐字摘录；年份只取源文件字面所载的建成/开工年，未做任何推断；名单类记录的年份为列入年度</p>
+    <div id="kpis" class="kpis"></div>
+  </header>
+
+  <main class="grid">
+    <section class="card wide" id="sec-rhythm">
+      <div class="card-hd"><h2>年代节奏</h2><span class="sub" id="rhythm-sub"></span></div>
+      <div id="rhythm"></div>
+      <div class="legend" id="plan-legend"></div>
+    </section>
+
+    <section class="card wide" id="sec-series">
+      <div class="card-hd"><h2>全国统计序列</h2><span class="sub">按源文件披露年份逐点绘制，缺年留空，不插值</span></div>
+      <div id="series" class="series-grid"></div>
+    </section>
+
+    <section class="card" id="sec-prov">
+      <div class="card-hd"><h2>省级对比</h2><span class="sub">点击表头切换排序指标</span></div>
+      <div id="prov"></div>
+    </section>
+
+    <section class="card" id="sec-type">
+      <div class="card-hd"><h2>设施类型构成</h2><span class="sub" id="type-sub"></span></div>
+      <div id="types"></div>
+    </section>
+
+    <section class="card wide" id="sec-zone">
+      <div class="card-hd"><h2>干湿分区 × 记录覆盖</h2><span class="sub" id="zone-sub"></span></div>
+      <div id="zone"></div>
+    </section>
+  </main>
+
+  <footer class="ft">
+    <div id="srcs"></div>
+    <div id="errd" class="err"></div>
+  </footer>
+</div>
+<div id="tip" class="tip"></div>
+<script>window.WQD = window.WQD || {};</script>
+<script src="data/national.js"></script>
+<script src="national.js"></script>
+</body>
+</html>
