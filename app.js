@@ -459,7 +459,6 @@ function scoreAll() {
    左侧 320px 控制面板是浮在地图之上的，fitBounds 若按整块画布居中，国土就会被
    面板压掉西半部、东侧又空出一大条。用不对称 padding 把可视舞台当作真正的画框。 */
 const HOME = [[16.4, 73.4], [54.4, 135.6]];
-const PAD = { paddingTopLeft: [356, 74], paddingBottomRight: [40, 46] };
 function frameChina() {
   map.invalidateSize({ animate: false });
   const mobile = matchMedia("(max-width:760px)").matches;
@@ -484,28 +483,6 @@ const map = L.map("map", {
 L.control.zoom({ position: "bottomright" }).addTo(map);
 /* 比例尺放左下角，与右下角缩放按钮分居两角；手机上比例尺隐藏（窄屏没有空间）。 */
 L.control.scale({ position: "bottomleft", imperial: false, maxWidth: 130 }).addTo(map);
-/* 只保留面积足够大的国土环：小岛的等宽描边会糊成一圈白边，反而廉价。 */
-function mainlandOnly(g) {
-  const ring = (c) => {
-    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    for (const [x, y] of c) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-    return (x1 - x0) * (y1 - y0);
-  };
-  const keep = (poly) => ring(poly[0]) > 2.2;
-  return {
-    type: "FeatureCollection",
-    features: (g.features || []).map(f => {
-      const g2 = f.geometry; if (!g2) return f;
-      if (g2.type === "Polygon") return keep(g2.coordinates) ? f : null;
-      if (g2.type === "MultiPolygon") {
-        const cs = g2.coordinates.filter(keep);
-        return cs.length ? Object.assign({}, f, { geometry: { type: "MultiPolygon", coordinates: cs } }) : null;
-      }
-      return f;
-    }).filter(Boolean)
-  };
-}
-
 /* 降水场底图：逐瓦片画，不用单张 imageOverlay。
    整张 PNG（631×513）铺在 [[3,73],[54.2,136]] 上，缩放到 z≈7 时元素会被拉到
    6819×6684 CSS px ≈ 182 MB 位图，超过 Chromium 单层合成上限，于是视口只剩一部分
@@ -1116,8 +1093,8 @@ function renderCharts() {
   const sub = $("#chSub");
   if (!sub || !$("#chLine")) return;
   const nm = focusName();
-  sub.textContent = (nm ? "聚焦：" + nm : "全国口径") + " · " +
-    (scope === "dated" ? "仅带时间点数据" : "全量水利数据") + " · 随聚焦区域、设施类型与时间筛选更新";
+  sub.textContent = (nm ? "聚焦：" + nm : "全国") + " · " +
+    (scope === "dated" ? "仅带时间点数据" : "全量数据（含无年份）") + " · 随聚焦 / 类型 / 时间轴联动";
   renderLineChart(); renderCumChart(); renderCapYearChart();
   renderGeoBars("nev"); renderGeoBars("inv");
   renderCityChart(); renderDecadeChart(); renderZoneChart(); renderPieChart();
@@ -1149,7 +1126,7 @@ function renderLineChart() {
   let d = annualEvents(y1);
   if (!d.tot && y1 < 2026) { y1 = 2026; d = annualEvents(y1); fell = d.tot > 0; }
   const { y0, ny, by, tot } = d;
-  if (lab) lab.textContent = tot ? "有年份记录 " + tot.toLocaleString() + " 条 · " +
+  if (lab) lab.textContent = tot ? tot.toLocaleString() + " 条 · " +
     (fell ? "所选时段无记录，显示 1949—2026" : "不含名单列入年") : "不含名单列入年";
   if (!tot) { paintEmpty(el, "当前筛选下没有可统计的有年份记录 · 可放宽设施类型或区域"); return; }
   const CW = Math.max(240, Math.round(el.clientWidth || 320)), H = 146;
@@ -1162,8 +1139,8 @@ function renderLineChart() {
   let g = "";
   for (const t of [0, Math.round(mx / 2), mx]) {
     const y = Y(t).toFixed(1);
-    g += '<line x1="' + L + '" x2="' + (CW - R) + '" y1="' + y + '" y2="' + y + '" stroke="#e7ecf0" stroke-width="1"/>' +
-      '<text x="' + (L - 6) + '" y="' + (+y + 3.5) + '" text-anchor="end" font-size="10" fill="#7b8893">' + t + "</text>";
+    g += '<line x1="' + L + '" x2="' + (CW - R) + '" y1="' + y + '" y2="' + y + '" stroke="#e9eeeb" stroke-width="1"/>' +
+      '<text x="' + (L - 6) + '" y="' + (+y + 3.5) + '" text-anchor="end" font-size="10" fill="#8b979c">' + t + "</text>";
   }
   let xg = "";
   [y0, Math.round((y0 + y1) / 2), y1].forEach((yr, i) => {
@@ -1172,13 +1149,13 @@ function renderLineChart() {
   let band = "";
   if (incr && w.prev >= y0) {
     const xa = X(Math.max(0, w.prev + 1 - y0)), xb = X(y1 - y0);
-    band = '<rect x="' + xa.toFixed(1) + '" y="' + T + '" width="' + Math.max(1, xb - xa).toFixed(1) + '" height="' + ih + '" fill="rgba(176,122,28,.13)"/>';
+    band = '<rect x="' + xa.toFixed(1) + '" y="' + T + '" width="' + Math.max(1, xb - xa).toFixed(1) + '" height="' + ih + '" fill="rgba(168,115,46,.12)"/>';
   }
   el.innerHTML = svgOpen(CW, H, "有年份记录年度趋势") +
     '<defs><linearGradient id="chArea" x1="0" y1="0" x2="0" y2="1">' +
-    '<stop offset="0" stop-color="#1d6f7c" stop-opacity=".26"/><stop offset="1" stop-color="#1d6f7c" stop-opacity=".02"/></linearGradient></defs>' +
+    '<stop offset="0" stop-color="#24636e" stop-opacity=".20"/><stop offset="1" stop-color="#24636e" stop-opacity=".01"/></linearGradient></defs>' +
     band + g + '<path d="' + area + '" fill="url(#chArea)"/>' +
-    '<path d="' + pts + '" fill="none" stroke="#1d6f7c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>' + xg + "</svg>";
+    '<path d="' + pts + '" fill="none" stroke="#24636e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>' + xg + "</svg>";
 }
 /* 年度序列折线（面积）通用绘制：给定 1949 起的逐年数值。
    opts.marker = 当前时间档年份（画竖线+圆点+数值）；opts.band = 新增模式的高亮时段 */
@@ -1187,7 +1164,7 @@ function drawYearSeries(el, y0, vals, o) {
   const CW = Math.max(240, Math.round(el.clientWidth || 320)), H = 146;
   const L = 46, R = 10, T = 12, B = 24, iw = CW - L - R, ih = H - T - B;
   let mx = 1e-9; for (const v of vals) if (v > mx) mx = v;
-  const f = o.fmt || numFmt, col = o.color || "#1d6f7c";
+  const f = o.fmt || numFmt, col = o.color || "#24636e";
   const X = i => L + (iw * i) / Math.max(1, ny - 1);
   const Y = v => T + ih - (ih * v) / mx;
   const pts = vals.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
@@ -1195,8 +1172,8 @@ function drawYearSeries(el, y0, vals, o) {
   let g = "";
   for (const t of [0, mx / 2, mx]) {
     const y = Y(t).toFixed(1);
-    g += '<line x1="' + L + '" x2="' + (CW - R) + '" y1="' + y + '" y2="' + y + '" stroke="#e7ecf0" stroke-width="1"/>' +
-      '<text x="' + (L - 6) + '" y="' + (+y + 3.5) + '" text-anchor="end" font-size="10" fill="#7b8893">' + f(t) + "</text>";
+    g += '<line x1="' + L + '" x2="' + (CW - R) + '" y1="' + y + '" y2="' + y + '" stroke="#e9eeeb" stroke-width="1"/>' +
+      '<text x="' + (L - 6) + '" y="' + (+y + 3.5) + '" text-anchor="end" font-size="10" fill="#8b979c">' + f(t) + "</text>";
   }
   let xg = "";
   [y0, Math.round((y0 + y1) / 2), y1].forEach((yr, i) => {
@@ -1210,14 +1187,14 @@ function drawYearSeries(el, y0, vals, o) {
   if (o.marker != null && o.marker >= y0 && o.marker <= y1 && !(o.skipZeroMarker && !(vals[Math.min(ny - 1, Math.max(0, o.marker - y0))] > 0))) {
     const i = Math.min(ny - 1, Math.max(0, o.marker - y0)), x = X(i), y = Y(vals[i]);
     const right = x + 4 < CW - R - 34;
-    over += '<line x1="' + x.toFixed(1) + '" y1="' + T + '" x2="' + x.toFixed(1) + '" y2="' + (T + ih) + '" stroke="rgba(153,106,18,.6)" stroke-width="1" stroke-dasharray="3 3"/>' +
-      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.6" fill="#996a12"/>' +
-      '<text x="' + (right ? x + 5 : x - 5).toFixed(1) + '" y="' + Math.max(T + 11, y - 6).toFixed(1) + '" text-anchor="' + (right ? "start" : "end") + '" font-size="9.5" fill="#8a5f10" font-weight="600">' + f(vals[i]) + "</text>";
+    over += '<line x1="' + x.toFixed(1) + '" y1="' + T + '" x2="' + x.toFixed(1) + '" y2="' + (T + ih) + '" stroke="rgba(168,115,46,.65)" stroke-width="1" stroke-dasharray="3 3"/>' +
+      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.8" fill="#a8732e"/>' +
+      '<text x="' + (right ? x + 5 : x - 5).toFixed(1) + '" y="' + Math.max(T + 11, y - 6).toFixed(1) + '" text-anchor="' + (right ? "start" : "end") + '" font-size="9.5" fill="#8a5c1f" font-weight="600">' + f(vals[i]) + "</text>";
   }
   const gid = "yl" + el.id;
   el.innerHTML = svgOpen(CW, H, o.aria || "年度序列") +
     '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
-    '<stop offset="0" stop-color="' + col + '" stop-opacity=".24"/><stop offset="1" stop-color="' + col + '" stop-opacity=".02"/></linearGradient></defs>' +
+    '<stop offset="0" stop-color="' + col + '" stop-opacity=".2"/><stop offset="1" stop-color="' + col + '" stop-opacity=".01"/></linearGradient></defs>' +
     g + over + '<path d="' + area + '" fill="url(#' + gid + ')"/>' +
     '<path d="' + pts + '" fill="none" stroke="' + col + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>' + xg + "</svg>";
 }
@@ -1229,7 +1206,7 @@ function renderCumChart() {
   const cum = []; let acc = 0;
   for (const v of d.by) { acc += v; cum.push(acc); }
   if (lab) lab.textContent = "累计 " + acc.toLocaleString("en-US") + " 次 · 1949—2026";
-  drawYearSeries(el, 1949, cum, { aria: "累计有年份记录", marker: chartWindow().bin, band: chartWindow() });
+  drawYearSeries(el, 1949, cum, { aria: "累计有年份记录", marker: chartWindow().bin, band: chartWindow(), color: "#1d5059" });
 }
 function renderCapYearChart() {
   const el = $("#chCap"), lab = $("#chCapN");
@@ -1250,7 +1227,7 @@ function renderCapYearChart() {
   for (const [k, v] of best) { vals[+k.slice(0, 4) - 1949] += v; tot += v; }
   if (!tot) { if (lab) lab.textContent = "未披露库容"; paintEmpty(el, "当前筛选下没有带年份的库容披露"); return; }
   if (lab) lab.textContent = "已披露 " + numFmt(tot) + " 亿m³ · 按年度去重";
-  drawYearSeries(el, 1949, vals, { aria: "年度披露库容", marker: chartWindow().bin, skipZeroMarker: true, color: "#996a12" });
+  drawYearSeries(el, 1949, vals, { aria: "年度披露库容", marker: chartWindow().bin, skipZeroMarker: true, color: "#a8732e" });
 }
 /* 柱状图通用绘制：rows = [{nm, lab?, v, on?}]；on=true 用金色高亮（聚焦县） */
 function drawBars(el, rows, o) {
@@ -1259,24 +1236,24 @@ function drawBars(el, rows, o) {
   const L = 34, R = 8, T = 20, B = 26, iw = CW - L - R, ih = H - T - B;
   const mx = Math.max(1e-9, ...rows.map(r => r.v));
   const slot = iw / rows.length, bw = Math.min(36, slot * 0.56);
-  const f = o.fmt || numFmt, gid = "bg" + el.id, col = o.color || ("url(#" + gid + ")");
+  const f = o.fmt || numFmt, gid = "bg" + el.id, gc = o.colors || ["#2a6a75", "#8fb9bd"], col = o.color || ("url(#" + gid + ")");
   let g = "";
   /* 顶端网格线不标数字：柱顶已写具体值，左上再标一次最大值会紧挨着第一根柱的数值 */
   for (const fr of [0, .5, 1]) {
     const y = T + ih - ih * fr;
-    g += '<line x1="' + L + '" x2="' + (CW - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#e7ecf0"/>' +
-      (fr < 1 ? '<text x="' + (L - 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#7b8893">' + f(mx * fr) + "</text>" : "");
+    g += '<line x1="' + L + '" x2="' + (CW - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#e9eeeb"/>' +
+      (fr < 1 ? '<text x="' + (L - 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#8b979c">' + f(mx * fr) + "</text>" : "");
   }
   rows.forEach((r, i) => {
     const x = L + slot * i + (slot - bw) / 2, h = r.v > 0 ? Math.max(2, ih * r.v / mx) : 0, y = T + ih - h;
     const on = !!r.on;
     if (h) g += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2" fill="' +
-      (on ? "#b07a1c" : col) + '"><title>' + esc(r.full || r.nm) + " · " + f(r.v) + " " + esc(o.unit || "") + "</title></rect>";
-    if (r.v) g += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 4).toFixed(1) + '" text-anchor="middle" font-size="9.5" fill="' + (on ? "#8a5f10" : "#44535f") + '">' + f(r.v) + "</text>";
-    g += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="' + (on ? "#8a5f10" : "#687783") + '"' + (on ? ' font-weight="600"' : "") + ">" + esc(r.lab || trimNm(r.nm, 4)) + "</text>";
+      (on ? "#a8732e" : col) + '"><title>' + esc(r.full || r.nm) + " · " + f(r.v) + " " + esc(o.unit || "") + "</title></rect>";
+    if (r.v) g += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 4).toFixed(1) + '" text-anchor="middle" font-size="9.5" fill="' + (on ? "#86591f" : (o.valColor || "#3c4c54")) + '">' + f(r.v) + "</text>";
+    g += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="' + (on ? "#86591f" : (o.labColor || "#778489")) + '"' + (on ? ' font-weight="600"' : "") + ">" + esc(r.lab || trimNm(r.nm, 4)) + "</text>";
   });
   el.innerHTML = svgOpen(CW, H, o.aria || "柱状图") +
-    '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8794"/><stop offset="1" stop-color="#86c2c6"/></linearGradient></defs>' + g + "</svg>";
+    '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + gc[0] + '"/><stop offset="1" stop-color="' + gc[1] + '"/></linearGradient></defs>' + g + "</svg>";
 }
 /* 地理层级柱状：全国比省 → 省聚焦比地市 → 市聚焦比县域（本县金色）。metric = nev | inv */
 const GEO_METRIC = {
@@ -1334,7 +1311,8 @@ function renderGeoBars(metric) {
     return;
   }
   rows.forEach(r => { r.on = !!(focus.ad && r.ad === focus.ad); });
-  drawBars(el, rows, { aria: title, unit: cfg.unit, fmt: metric === "inv" ? numFmt : undefined });
+  drawBars(el, rows, { aria: title, unit: cfg.unit, fmt: metric === "inv" ? numFmt : undefined,
+    colors: metric === "inv" ? ["#ad7635", "#dfc291"] : undefined, valColor: metric === "inv" ? "#6e4f22" : undefined });
 }
 /* 全国地级市 Top 8（有年份记录）：不随聚焦改变，提供「省 → 市 → 县」之外的独立视角 */
 function renderCityChart() {
@@ -1358,7 +1336,7 @@ function renderCityChart() {
   }
   if (cnt) cnt.textContent = fell ? "有年份记录（条）· 所选时段无记录，显示 1949—2026" : "有年份记录（条）· 当前时段";
   if (!rows.length || !rows.some(r => r.v > 0)) { paintEmpty(el, "当前筛选下暂无可统计的有年份记录"); return; }
-  drawBars(el, rows, { aria: "地级市对比（全国）", unit: "条有年份记录" });
+  drawBars(el, rows, { aria: "地级市对比（全国）", unit: "条有年份记录", colors: ["#547a99", "#a9c0d2"] });
 }
 /* 年代分布：全部年份（含 1949 及以前），不受时间窗影响，便于看长周期节奏 */
 function renderDecadeChart() {
@@ -1378,7 +1356,7 @@ function renderDecadeChart() {
   }
   if (lab) lab.textContent = tot ? "有年份记录 " + tot.toLocaleString("en-US") + " 条 · 全部年份（含 1949 前）" : "";
   if (!tot) { paintEmpty(el, "当前筛选下没有可统计的有年份记录"); return; }
-  drawBars(el, defs.map((d, i) => ({ nm: d, lab: d, v: cnt[i] })), { aria: "年代分布", unit: "条有年份记录" });
+  drawBars(el, defs.map((d, i) => ({ nm: d, lab: d, v: cnt[i] })), { aria: "年代分布", unit: "条有年份记录", colors: ["#a9684c", "#d9b5a3"] });
 }
 /* 干湿分区：按县城年降水量 <200 / 200–400 / 400–800 / ≥800 mm 汇总有年份记录 */
 function renderZoneChart() {
@@ -1408,7 +1386,7 @@ function renderZoneChart() {
   if (!tot) { paintEmpty(el, "当前筛选下暂无可统计的有年份记录"); return; }
   const rows = BANDS.map((b, i) => ({ nm: b[0] + " mm", lab: b[0], v: d.v[i] }));
   if (d.miss) rows.push({ nm: "未披露", lab: "未披露", v: d.miss });
-  drawBars(el, rows, { aria: "干湿分区有年份记录", unit: "条有年份记录" });
+  drawBars(el, rows, { aria: "干湿分区有年份记录", unit: "条有年份记录", colors: ["#5f8f7c", "#a9c9bb"] });
 }
 function renderPieChart() {
   const el = $("#chPie"), cnt = $("#chPieN");
@@ -1444,9 +1422,9 @@ function renderPieChart() {
   const lg = top.map(([k, v]) => '<div class="plr"><i style="background:' + (k === "其他类型" ? "#b6c2cb" : kindCol(k)) + '"></i><span>' +
     esc(k) + "</span><em>" + (100 * v / tot).toFixed(1) + "%</em></div>").join("");
   el.innerHTML = '<div class="pieWrap"><svg viewBox="0 0 ' + S + " " + S + '" width="' + S + '" height="' + S + '" role="img" aria-label="设施类型构成">' + g +
-    '<text x="' + C + '" y="' + (C - 1) + '" text-anchor="middle" font-size="15" font-weight="600" fill="#16212b">' +
+    '<text x="' + C + '" y="' + (C - 1) + '" text-anchor="middle" font-size="15" font-weight="600" fill="#1a2931">' +
     (tot >= 10000 ? (tot / 10000).toFixed(1) + "万" : tot) + "</text>" +
-    '<text x="' + C + '" y="' + (C + 13) + '" text-anchor="middle" font-size="8.5" fill="#7b8893">座设施</text></svg>' +
+    '<text x="' + C + '" y="' + (C + 13) + '" text-anchor="middle" font-size="8.5" fill="#829096">座设施</text></svg>' +
     '<div class="pieLg">' + lg + "</div></div>";
 }
 
@@ -1990,23 +1968,20 @@ function updateScopeUI() {
     b.classList.toggle("on", on);
     b.setAttribute("aria-checked", String(on));
   });
-  let n = 0, nev = 0;
-  for (const c of counties.values()) { const co = compsScope(c); n += co.n; nev += co.nev; }
-  const note = $("#scopeNote");
-  if (note) note.textContent = scope === "dated"
-    ? "仅带时间点 · 只算有年份记录：" + n.toLocaleString() + " 座设施 · " + nev.toLocaleString() + " 条记录"
-    : "全量 · 含无年份设施：" + n.toLocaleString() + " 座设施 · " + nev.toLocaleString() + " 条有年份记录";
   const kp = $("#kpis");
   if (kp && counties.size && kpiShown !== scope) { kpiShown = scope; kp.innerHTML = scopeKpis(scope).join(""); }
   const dt = $("#diffTxt"), tag = $("#viewTag");
   if (dt) {
-    const scopeTxt = scope === "dated" ? "只算有年份记录" : "含无年份设施的全量数据";
     if (viewMode === "all") {
       if (tag) tag.textContent = "全时段视图";
-      dt.textContent = "固定为 1949—2026 全时段累计（" + scopeTxt + "），不随时间轴变化；拖动下方时间轴或点播放会自动切回「时间线」视图。";
+      dt.textContent = scope === "dated"
+        ? "固定为 1949—2026 全部有年份记录的累计，不随时间轴变化；拖动下方时间轴会切回时间线。"
+        : "固定为 1949—2026 全部已收录设施的累计（含无年份），不随时间轴变化；拖动时间轴会切回时间线。";
     } else {
       if (tag) tag.textContent = "时间线视图";
-      dt.textContent = "只把有年份的记录落到各年，随时间轴累计（" + scopeTxt + "）；勾选「该时段新增」只看当前档新增，点「全时段 · 固定」可换到另一张地图。";
+      dt.textContent = scope === "dated"
+        ? "只把有年份的记录落到各年，随时间轴累计；勾选「该时段新增」只看当前档新增。"
+        : "把有年份的记录落到各年，并计入无年份设施；随时间轴累计，末档为全部已收录。";
     }
   }
   updateMapLabels();
@@ -2050,11 +2025,6 @@ async function openDrawer(ad) {
   const mx = Math.max(1, ...ks.map(k => k[1][0]));
   const bins = BINS.map(b => ({ b, n: c.yr.filter(r => r[1] >= 1949 && r[1] <= b).length }));
   const mb = Math.max(1, ...bins.map(x => x.n));
-  const SRC = { wikidata: "Wikidata", osm: "OpenStreetMap", major: "重大水利工程名录",
-    fsa: "蓄滞洪区名录", irrigation: "灌区/灌溉遗产", removal: "加固·拆除·溃坝",
-    zhwiki: "维基百科 infobox", minglu: "省级官方水库名录（在册清单）",
-    registry: "深圳市水库名录（含建成日期）",
-    reinforce: "年度水库·水闸除险加固名单", roster: "省级大坝安全责任人名单（在册）" };
   /* 面包屑：省 / 地级市可点，直接切到该级汇总抽屉（同款侧边栏） */
   const pvLink = '<a class="crumb" data-jump="pv" data-ad="' + pvOf(ad) + '" title="点击查看省级汇总明细">' + esc(c.pv || "") + "</a>";
   const ctLink = c.ct && c.ct !== c.pv
@@ -2084,7 +2054,7 @@ async function openDrawer(ad) {
         "<tr><td>" + (r.ref ? '<a href="' + r.ref + '" target="_blank">' + esc(r.name) + "</a>" : esc(r.name)) +
         (r.det ? '<div style="color:#61768a;font-size:10px">' + esc(r.det) + "</div>" : "") + "</td>" +
         '<td><span style="color:' + kindCol(r.kind) + '">' + r.kind + "</span>" +
-        '<div>' + tagFor(r.action) + " · " + (SRC[r.src] || r.src) + "</div></td>" +
+        '<div>' + tagFor(r.action) + " · " + (SRC_NAME[r.src] || r.src) + "</div></td>" +
         '<td class="ycell">' + (r.year ? (r.src === "reinforce" ? "列入年 " : "") + r.year : "—") + (r.ye ? "→" + r.ye : "") +
         (r.yj ? '<span class="jm" title="年份由同名同地的权威条目连接而来，非该条记录原文">≈</span>' : "") + "</td>" +
         '<td style="font-variant-numeric:tabular-nums">' + (r.cap ? fmtCap(r.cap) + "亿m³" : "") +
