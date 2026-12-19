@@ -1585,6 +1585,59 @@ function initUI() {
   if (fr) fr.onclick = () => { closeDrawer(); setFocus({}); };
   if (window.WQStock) window.WQStock.render($("#stock"));
 
+  /* 侧边栏：可整栏隐藏 / 展开（记忆偏好），栏内四个面板用顶部标签切换（记忆所选标签） */
+  const railEl = $("#rail"), btnRail = $("#btnRail"), railHide = $("#railHide"), shellEl = $("#shell");
+  function setRailHidden(hidden, persist = true) {
+    shellEl.classList.toggle("rail-min", hidden);
+    if (btnRail) {
+      btnRail.setAttribute("aria-expanded", String(!hidden));
+      btnRail.classList.toggle("on", !hidden);
+      btnRail.title = hidden ? "显示侧栏" : "隐藏侧栏";
+    }
+    if (persist) { try { localStorage.setItem("wqdRailHidden", hidden ? "1" : "0"); } catch (e) {} }
+    if (typeof map !== "undefined" && map) {
+      setTimeout(() => map.invalidateSize({ animate: false }), 40);
+      setTimeout(() => map.invalidateSize({ animate: false }), 320);
+    }
+  }
+  if (btnRail) btnRail.onclick = () => setRailHidden(!shellEl.classList.contains("rail-min"));
+  if (railHide) railHide.onclick = () => setRailHidden(true);
+  let railHiddenSaved = false;
+  try { railHiddenSaved = localStorage.getItem("wqdRailHidden") === "1"; } catch (e) {}
+  setRailHidden(railHiddenSaved, false);
+
+  const railTabs = [...document.querySelectorAll(".rtab")];
+  const railPanes = [...document.querySelectorAll("#rail .rpane")];
+  function showRailPane(name, persist = true) {
+    if (!railTabs.some(b => b.dataset.pane === name)) name = "color";
+    railTabs.forEach(b => {
+      const on = b.dataset.pane === name;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    railPanes.forEach(p => {
+      const on = p.dataset.pane === name;
+      p.hidden = !on;
+      p.classList.toggle("on", on);
+    });
+    if (persist) { try { localStorage.setItem("wqdRailPane", name); } catch (e) {} }
+    if (railEl) railEl.scrollTop = 0;
+  }
+  railTabs.forEach((b, i) => {
+    b.onclick = () => showRailPane(b.dataset.pane);
+    b.onkeydown = e => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const next = railTabs[(i + (e.key === "ArrowRight" ? 1 : -1) + railTabs.length) % railTabs.length];
+      next.focus();
+      showRailPane(next.dataset.pane);
+    };
+  });
+  let savedPane = "color";
+  try { savedPane = localStorage.getItem("wqdRailPane") || "color"; } catch (e) {}
+  showRailPane(savedPane, false);
+
   /* 搜索：县 / 区（按记录数排序）+ 地级市 / 省（直接聚焦），支持 ↑↓ 选择、Enter 确认、Esc 关闭。
      原来只匹配县名，输入「湖南」「长沙」只会得到一句「未匹配到县级单元」。 */
   const idx = [...counties.values()].map(c => ({ ad: c.ad, nm: c.nm || "", pv: c.pv || "", ct: c.ct || "", n: c.n || 0 }));

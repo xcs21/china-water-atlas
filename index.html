@@ -30,20 +30,31 @@
       <div id="hits"></div>
     </div>
     <div class="topact">
+      <button class="ghost on" id="btnRail" type="button" aria-expanded="true" aria-controls="rail" title="隐藏侧栏"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 3v10" stroke="currentColor" stroke-width="1.4"/></svg>侧栏</button>
       <a class="ghost" href="#overview">全国总览</a>
       <button class="ghost" id="btnAbout">数据说明</button>
       <button class="ghost" id="btnFull" title="全屏">⤢</button>
     </div>
   </header>
 
-  <aside id="rail">
-    <section class="blk">
+  <aside id="rail" aria-label="侧边栏控制">
+    <div class="rail-hd">
+      <div class="railtabs" role="tablist" aria-label="侧栏面板">
+        <button class="rtab on" type="button" role="tab" data-pane="color" aria-selected="true" aria-controls="pane-color">设色</button>
+        <button class="rtab" type="button" role="tab" data-pane="focus" aria-selected="false" aria-controls="pane-focus">聚焦</button>
+        <button class="rtab" type="button" role="tab" data-pane="kinds" aria-selected="false" aria-controls="pane-kinds">类型</button>
+        <button class="rtab" type="button" role="tab" data-pane="overlay" aria-selected="false" aria-controls="pane-overlay">叠加</button>
+      </div>
+      <button class="rail-hide" id="railHide" type="button" title="隐藏侧栏" aria-label="隐藏侧栏">«</button>
+    </div>
+
+    <section class="blk rpane on" id="pane-color" data-pane="color" role="tabpanel">
       <h2 class="ttl">设色模式</h2>
       <div class="modes" id="modes"></div>
       <div id="legend"></div>
     </section>
 
-    <section class="blk">
+    <section class="blk rpane" id="pane-focus" data-pane="focus" role="tabpanel" hidden>
       <h2 class="ttl">区域聚焦 <span class="hint" id="focusHint">省 / 市 / 县</span></h2>
       <div class="fsel">
         <select id="provSel" class="sel" aria-label="选择省份"></select>
@@ -56,7 +67,7 @@
       </div>
     </section>
 
-    <section class="blk">
+    <section class="blk rpane" id="pane-kinds" data-pane="kinds" role="tabpanel" hidden>
       <h2 class="ttl">设施类型 <span class="hint" id="kindSel"></span></h2>
       <div class="chips" id="kinds"></div>
       <div class="tlrow right">
@@ -65,7 +76,7 @@
       </div>
     </section>
 
-    <section class="blk">
+    <section class="blk rpane" id="pane-overlay" data-pane="overlay" role="tabpanel" hidden>
       <h2 class="ttl">叠加层</h2>
       <div class="ckgrid">
         <label class="ck" title="已披露投资额的重大项目点（金褐色气泡，圆越大投资越高）"><input type="checkbox" id="ckProj"><span>重大工程气泡</span></label>

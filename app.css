@@ -55,10 +55,26 @@ button{font-family:inherit;cursor:pointer}
 
 /* ---------- rail ---------- */
 #rail{grid-area:rail;background:#ffffff;
-  border-right:1px solid var(--line);overflow-y:auto;overflow-x:hidden;padding:2px 0 30px;
+  border-right:1px solid var(--line);overflow-y:auto;overflow-x:hidden;padding:0 0 26px;
   overscroll-behavior:contain;scrollbar-gutter:stable;
   scrollbar-width:thin;scrollbar-color:#cbd5d1 transparent;
   position:sticky;top:54px;align-self:start;height:calc(100vh - 54px)}
+.rail-hd{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;padding:10px 12px 9px;background:#ffffff;border-bottom:1px solid var(--line)}
+.railtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;flex:1;min-width:0;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px}
+.rtab{background:transparent;border:0;border-radius:7px;padding:5px 0;font-size:11.5px;line-height:1.4;letter-spacing:.04em;color:var(--tx-2);white-space:nowrap;transition:.15s}
+.rtab:hover{color:var(--tx)}
+.rtab.on{background:#ffffff;color:var(--acc);font-weight:650;box-shadow:0 1px 2px rgba(18,50,60,.10)}
+.rtab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rail-hide{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line-2);background:#ffffff;color:var(--tx-2);display:grid;place-items:center;padding:0;font-size:15px;line-height:1;transition:.15s}
+.rail-hide:hover{color:var(--acc);border-color:rgba(31,95,107,.45);background:var(--acc-soft)}
+.rail-hide:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rpane[hidden]{display:none!important}
+#pane-kinds #kinds{max-height:none;overflow:visible;padding-bottom:2px}
+#btnRail{display:inline-flex;align-items:center;gap:5px}
+#btnRail svg{display:block;flex:none}
+#btnRail.on{color:var(--acc);border-color:rgba(31,95,107,.42);background:var(--acc-soft)}
+#shell.rail-min{grid-template-columns:0 minmax(0,1fr)}
+#shell.rail-min #rail{display:none}
 #rail::-webkit-scrollbar{width:8px}
 #rail::-webkit-scrollbar-thumb{background:#ccd7d3;border-radius:8px;
   border:2px solid transparent;background-clip:content-box}
@@ -412,6 +428,7 @@ table.rgn tr[data-jump] td:first-child{color:var(--acc)}
   #shell{height:auto;min-height:100dvh;position:relative;overflow:hidden;grid-template-columns:minmax(0,1fr);
     grid-template-rows:auto auto auto auto auto max(240px,30dvh);
     grid-template-areas:"top" "stock" "stage" "charts" "overview" "rail"}
+  #shell.rail-min{grid-template-columns:minmax(0,1fr)}
   #topbar{flex-wrap:wrap;gap:6px 10px;padding:7px 12px 6px;min-width:0;position:relative;top:auto}
   .brand{min-width:0;flex:0 0 100%;gap:9px}
   .glyph{width:26px;height:26px}
