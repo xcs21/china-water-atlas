@@ -1147,11 +1147,11 @@ function renderLineChart() {
   for (const t of [0, Math.round(mx / 2), mx]) {
     const y = Y(t).toFixed(1);
     g += '<line x1="' + L + '" x2="' + (CW - R) + '" y1="' + y + '" y2="' + y + '" stroke="' + CH.grid + '" stroke-width="1"/>' +
-      '<text x="' + (L - 6) + '" y="' + (+y + 3.5) + '" text-anchor="end" font-size="10" fill=CH.axis>' + t + "</text>";
+      '<text x="' + (L - 6) + '" y="' + (+y + 3.5) + '" text-anchor="end" font-size="10" fill="' + CH.axis + '">' + t + "</text>";
   }
   let xg = "";
   [y0, Math.round((y0 + y1) / 2), y1].forEach((yr, i) => {
-    xg += '<text x="' + X(yr - y0).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? "start" : i === 2 ? "end" : "middle") + '" font-size="10" fill=CH.axis>' + yr + "</text>";
+    xg += '<text x="' + X(yr - y0).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? "start" : i === 2 ? "end" : "middle") + '" font-size="10" fill="' + CH.axis + '">' + yr + "</text>";
   });
   let band = "";
   if (incr && w.prev >= y0) {
@@ -1160,9 +1160,9 @@ function renderLineChart() {
   }
   el.innerHTML = svgOpen(CW, H, "有年份记录年度趋势") +
     '<defs><linearGradient id="chArea" x1="0" y1="0" x2="0" y2="1">' +
-    '<stop offset="0" stop-color=CH.line stop-opacity=".20"/><stop offset="1" stop-color=CH.line stop-opacity=".01"/></linearGradient></defs>' +
+    '<stop offset="0" stop-color="' + CH.line + '" stop-opacity=".20"/><stop offset="1" stop-color="' + CH.line + '" stop-opacity=".01"/></linearGradient></defs>' +
     band + g + '<path d="' + area + '" fill="url(#chArea)"/>' +
-    '<path d="' + pts + '" fill="none" stroke=CH.line stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>' + xg + "</svg>";
+    '<path d="' + pts + '" fill="none" stroke="' + CH.line + '" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>' + xg + "</svg>";
 }
 /* 年度序列折线（面积）通用绘制：给定 1949 起的逐年数值。
    opts.marker = 当前时间档年份（画竖线+圆点+数值）；opts.band = 新增模式的高亮时段 */
@@ -1180,11 +1180,11 @@ function drawYearSeries(el, y0, vals, o) {
   for (const t of [0, mx / 2, mx]) {
     const y = Y(t).toFixed(1);
     g += '<line x1="' + L + '" x2="' + (CW - R) + '" y1="' + y + '" y2="' + y + '" stroke="' + CH.grid + '" stroke-width="1"/>' +
-      '<text x="' + (L - 6) + '" y="' + (+y + 3.5) + '" text-anchor="end" font-size="10" fill=CH.axis>' + f(t) + "</text>";
+      '<text x="' + (L - 6) + '" y="' + (+y + 3.5) + '" text-anchor="end" font-size="10" fill="' + CH.axis + '">' + f(t) + "</text>";
   }
   let xg = "";
   [y0, Math.round((y0 + y1) / 2), y1].forEach((yr, i) => {
-    xg += '<text x="' + X(yr - y0).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? "start" : i === 2 ? "end" : "middle") + '" font-size="10" fill=CH.axis>' + yr + "</text>";
+    xg += '<text x="' + X(yr - y0).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? "start" : i === 2 ? "end" : "middle") + '" font-size="10" fill="' + CH.axis + '">' + yr + "</text>";
   });
   let over = "";
   if (o.band && o.band.lastBin === false) {
@@ -1195,8 +1195,8 @@ function drawYearSeries(el, y0, vals, o) {
     const i = Math.min(ny - 1, Math.max(0, o.marker - y0)), x = X(i), y = Y(vals[i]);
     const right = x + 4 < CW - R - 34;
     over += '<line x1="' + x.toFixed(1) + '" y1="' + T + '" x2="' + x.toFixed(1) + '" y2="' + (T + ih) + '" stroke="' + CH.markerLine + '" stroke-width="1" stroke-dasharray="3 3"/>' +
-      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.8" fill=CH.line/>' +
-      '<text x="' + (right ? x + 5 : x - 5).toFixed(1) + '" y="' + Math.max(T + 11, y - 6).toFixed(1) + '" text-anchor="' + (right ? "start" : "end") + '" font-size="9.5" fill=CH.line font-weight="600">' + f(vals[i]) + "</text>";
+      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.8" fill="' + CH.line + '"/>' +
+      '<text x="' + (right ? x + 5 : x - 5).toFixed(1) + '" y="' + Math.max(T + 11, y - 6).toFixed(1) + '" text-anchor="' + (right ? "start" : "end") + '" font-size="9.5" fill="' + CH.line + '" font-weight="600">' + f(vals[i]) + "</text>";
   }
   const gid = "yl" + el.id;
   el.innerHTML = svgOpen(CW, H, o.aria || "年度序列") +
@@ -1249,7 +1249,7 @@ function drawBars(el, rows, o) {
   for (const fr of [0, .5, 1]) {
     const y = T + ih - ih * fr;
     g += '<line x1="' + L + '" x2="' + (CW - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + CH.grid + '"/>' +
-      (fr < 1 ? '<text x="' + (L - 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill=CH.axis>' + f(mx * fr) + "</text>" : "");
+      (fr < 1 ? '<text x="' + (L - 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="' + CH.axis + '">' + f(mx * fr) + "</text>" : "");
   }
   rows.forEach((r, i) => {
     const x = L + slot * i + (slot - bw) / 2, h = r.v > 0 ? Math.max(2, ih * r.v / mx) : 0, y = T + ih - h;
