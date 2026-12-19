@@ -159,7 +159,7 @@
   const params = new URLSearchParams(location.search);
   let saved = null;
   try { saved = localStorage.getItem('wqdTheme'); } catch (e) {}
-  const pick = THEMES[params.get('theme')] ? params.get('theme') : (THEMES[saved] ? saved : 'ink');
+  const pick = THEMES[params.get('theme')] ? params.get('theme') : (THEMES[saved] ? saved : 'paper');
   const theme = THEMES[pick];
   const root = document.documentElement;
   root.dataset.theme = pick;
