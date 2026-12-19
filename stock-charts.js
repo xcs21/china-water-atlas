@@ -18,7 +18,7 @@
       host.innerHTML = '<div class="empty">存量统计序列未提供</div>';
       return;
     }
-    const C = {teal:'#7ac8b0', teal2:'#3e9a90', teal3:'#a9d3c8', gold:'#d7b370', ink:'#eef3ee', mute:'#a7bbb5', faint:'#7b938d', track:'#143033', line:'rgba(182,214,202,.16)'};
+    const C = {teal:'#7fb3dc', teal2:'#4d7ba3', teal3:'#33566f', gold:'#d3dfec', ink:'#edf2f7', mute:'#a4b4c6', faint:'#7c8fa3', track:'#152539', line:'rgba(166,190,220,.17)'};
     const pct = (a, b) => (a / b * 100).toFixed(1);
     const chg = (a, b) => (a - b) / b * 100;
     const sp = v => (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%';
@@ -36,7 +36,7 @@
       data.forEach((d, i) => {
         const cx = l + step * (i + .5), bh = Math.max(1, d.v / vmax * (bottom - top)), y = bottom - bh;
         s += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" rx="2" fill="${color}" data-tip="${esc(d.tip)}"/>`;
-        s += `<text class="tn" x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" style="fill:#eef3ee;font-size:11px;font-weight:600">${fmt(d.v)}</text>`;
+        s += `<text class="tn" x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" style="fill:#edf2f7;font-size:11px;font-weight:600">${fmt(d.v)}</text>`;
         s += `<text x="${cx.toFixed(1)}" y="${bottom + 16}" text-anchor="middle" style="fill:${C.mute};font-size:10.5px">${d.k}</text>`;
       });
       return svg(w, h, s, '柱状图');
@@ -59,7 +59,7 @@
     let s2 = '';
     sizes.forEach((d, i) => {
       const y = top2 + i * rowH, bh = 30, isCount = d.k.endsWith('座数');
-      const segs = [{n:'大型', v:d.a, color:C.gold, txt:'#081416'}, {n:'中型', v:d.b, color:C.teal2, txt:'#f5f9f6'}, {n:'小型', v:d.c, color:C.teal3, txt:'#0d2426'}];
+      const segs = [{n:'大型', v:d.a, color:C.gold, txt:'#0a1420'}, {n:'中型', v:d.b, color:C.teal2, txt:'#f5f8fb'}, {n:'小型', v:d.c, color:C.teal, txt:'#07131e'}];
       const ps = segs.map(g => g.v / d.tot * 100);
       s2 += `<text x="${lx - 10}" y="${y + 20}" text-anchor="end" style="fill:${C.mute};font-size:11.5px">${d.k}</text>`;
       s2 += `<rect x="${lx}" y="${y}" width="${bw2}" height="${bh}" rx="3" fill="${C.track}"/>`;
@@ -72,7 +72,7 @@
       });
       if (isCount) {
         s2 += `<text x="${lx}" y="${y - 7}" style="fill:${C.mute};font-size:10.5px">大型 ${ps[0].toFixed(1)}% · 中型 ${ps[1].toFixed(1)}%</text>`;
-        s2 += `<text x="${(lx + bw2 - 10).toFixed(1)}" y="${y + 19.5}" text-anchor="end" style="fill:#0b2021;font-size:11.5px;font-weight:600">小型 ${ps[2].toFixed(1)}%</text>`;
+        s2 += `<text x="${(lx + bw2 - 10).toFixed(1)}" y="${y + 19.5}" text-anchor="end" style="fill:#0a1622;font-size:11.5px;font-weight:600">小型 ${ps[2].toFixed(1)}%</text>`;
       }
     });
     const h2 = top2 + sizes.length * rowH + 2;
@@ -81,7 +81,7 @@
       <div class="stock-legend">
         <span><i style="background:${C.gold}"></i>大型 ${fmt(r25.ln)} 座 · ${fmt(r25.lc)} 亿 m³</span>
         <span><i style="background:${C.teal2}"></i>中型 ${fmt(r25.mn)} 座 · ${fmt(r25.mc)} 亿 m³</span>
-        <span><i style="background:${C.teal3}"></i>小型 ${fmt(r25.sn)} 座 · ${fmt(r25.sc)} 亿 m³</span>
+        <span><i style="background:${C.teal}"></i>小型 ${fmt(r25.sn)} 座 · ${fmt(r25.sc)} 亿 m³</span>
       </div>
       ${svg(w2, h2, s2, '水库座数与库容结构')}
     </div>`;
@@ -133,7 +133,7 @@
     let s5 = '';
     [0, 500, 1000, 1500].forEach(v => {
       const y = bottom5 - v / max5 * (bottom5 - top5);
-      s5 += `<line x1="${l5}" y1="${y.toFixed(1)}" x2="${w5 - r5}" y2="${y.toFixed(1)}" stroke="rgba(182,214,202,.10)"/>`;
+      s5 += `<line x1="${l5}" y1="${y.toFixed(1)}" x2="${w5 - r5}" y2="${y.toFixed(1)}" stroke="rgba(166,190,220,.11)"/>`;
       s5 += `<text class="tn" x="${l5 - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" style="fill:${C.faint};font-size:10px">${fmt(v)}</text>`;
     });
     const slot = (w5 - l5 - r5) / F.length, bw5 = 52;
