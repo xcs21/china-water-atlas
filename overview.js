@@ -21,7 +21,7 @@
     return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${esc(label)}">${body}</svg>`;
   }
   function bands(x, dx, top, height, labels = true) {
-    return plans.map(([label, a, b], i) => `<rect x="${x(a)}" y="${top}" width="${dx*(b-a+1)}" height="${height}" fill="${i%2?'#1d6f7c':'#996a12'}" opacity="${i%2?'.045':'.05'}"/>${labels?`<text class="band-lbl" x="${x((a+b+1)/2)}" y="${top+15}" text-anchor="middle">${label}</text>`:''}`).join('');
+    return plans.map(([label, a, b], i) => `<rect x="${x(a)}" y="${top}" width="${dx*(b-a+1)}" height="${height}" fill="${i%2?'#3a9a8d':'#b98d4c'}" opacity="${i%2?'.075':'.065'}"/>${labels?`<text class="band-lbl" x="${x((a+b+1)/2)}" y="${top+15}" text-anchor="middle">${label}</text>`:''}`).join('');
   }
   function yearAxis(x, bottom, start = 1949, end = 2026) {
     const years = [start];
@@ -146,7 +146,7 @@
       s+=`<text x="144" y="${40+cellh*i+26}" text-anchor="end">${esc(r)}</text>`;
       raw.columns.forEach((c,j)=>{
         const v=num(raw.values[i]?.[j]),x=160+j*cellw,y=40+i*cellh;
-        s+=`<rect x="${x}" y="${y}" width="${cellw-3}" height="${cellh-3}" fill="${v===null?'#eef1f4':'#1d6f7c'}" fill-opacity="${v===null?'1':.12+Math.max(0,v)/max*.68}"/><text class="tn" x="${x+cellw/2}" y="${y+28}" text-anchor="middle" style="fill:#16212b">${fmt(v)}</text>`;
+        s+=`<rect x="${x}" y="${y}" width="${cellw-3}" height="${cellh-3}" fill="${v===null?'#122a2c':'#2f8f85'}" fill-opacity="${v===null?'1':.12+Math.max(0,v)/max*.68}"/><text class="tn" x="${x+cellw/2}" y="${y+28}" text-anchor="middle" style="fill:#eef3ee">${fmt(v)}</text>`;
       });
     });
     $('zone').innerHTML=wrapSVG(w,h,s,'源文件干湿分区记录覆盖矩阵');
