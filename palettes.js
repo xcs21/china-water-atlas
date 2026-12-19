@@ -77,9 +77,85 @@
         '--st1':'#8b93f8','--st2':'#6d74c9','--st3':'#c4a3d6','--st4':'#d6d3c9','--on1':'#0f1015','--on2':'#0f1015','--on3':'#13111a','--on4':'#17181d','--st-track':'#22242c',
         '--ch-matrix':'#8b93f8','--ch-matrix-null':'#1e2026','--ch-matrix-text':'#e9e8e4'
       }
+    },
+    /* E · 炭黑珊瑚：Raycast / Framer 式暖炭黑 + 单一珊瑚橙红 + 暖沙色 */
+    coral: {
+      name: '炭黑珊瑚',
+      ref: 'Raycast · Framer',
+      desc: '暖调炭黑而非冷蓝，象牙白文字配低饱和珊瑚橙红与暖沙色，暗色里更有人情味。',
+      vars: {
+        '--scheme':'dark','--bg':'#141314','--bg-grad-top':'#181718','--surface':'#1b1a1c','--surface-2':'#1f1e20','--surface-3':'#252426','--surface-4':'#2a292c','--hover':'#232225','--soft-2':'#262528','--seg-bg':'#262528',
+        '--line':'rgba(255,255,255,.09)','--line-2':'rgba(255,255,255,.15)','--line-hover':'rgba(255,255,255,.24)','--tx':'#f2efea','--tx-2':'#a9a5a0','--tx-3':'#76726d',
+        '--acc':'#e27761','--acc-2':'#f0a08d','--acc-soft':'rgba(226,119,97,.14)','--on-acc':'#1b0f0c','--acc-rgb':'226,119,97',
+        '--sub':'#d8c7b4','--sub-soft':'rgba(216,199,180,.12)','--sub-rgb':'216,199,180','--red':'#e0857d','--red-rgb':'224,133,125',
+        '--shadow-rgb':'0,0,0','--map-bg':'#eceff1','--map-line':'#d6dbe0','--scroll':'#2f2d30','--scroll-2':'#3b393d','--boot-bar':'#222124','--hl':'#f2efea',
+        '--ch-grid':'rgba(255,255,255,.09)','--ch-axis':'#7d7974','--ch-band':'rgba(226,119,97,.08)','--ch-band2':'rgba(226,119,97,.05)','--ch-line':'#e27761','--ch-cum':'#e8a28e','--ch-cap':'#d8c7b4',
+        '--ch-marker':'#e27761','--ch-marker-line':'rgba(226,119,97,.55)','--ch-marker-text':'#f0b3a3','--ch-bar1':'#e27761','--ch-bar2':'#5a443f','--ch-hl':'#f2efea','--ch-hl-text':'#f2efea','--ch-val':'#e3ded7','--ch-lab':'#8f8b85',
+        '--ch-inv1':'#d8c7b4','--ch-inv2':'#6c5e55','--ch-inv-val':'#eadfd2','--ch-city1':'#e27761','--ch-city2':'#5e4640','--ch-dec1':'#c9a28f','--ch-dec2':'#5e4a41','--ch-zone1':'#a88f7a','--ch-zone2':'#4b3f38',
+        '--ch-pie-other':'#3d3b3f','--ch-pie-text':'#f2efea','--ch-pie-sub':'#938e88',
+        '--st1':'#e27761','--st2':'#9f7f76','--st3':'#9f7f76','--st4':'#e6ded1','--on1':'#1b0f0c','--on2':'#fff8f4','--on3':'#fff8f4','--on4':'#1d1712','--st-track':'#262225',
+        '--ch-matrix':'#e27761','--ch-matrix-null':'#222124','--ch-matrix-text':'#f2efea'
+      }
+    },
+    /* F · 黑白朱砂：Pentagram / Economist 式墨黑与朱砂，近白纸与灰阶，图表以黑白为主、朱砂点题 */
+    ink: {
+      name: '黑白朱砂',
+      ref: 'Pentagram · Economist · Swiss Editorial',
+      desc: '近白纸、墨黑文字和图形，朱砂只用于少量提示与强调，像瑞士平面设计年鉴。',
+      vars: {
+        '--scheme':'light','--bg':'#f6f5f1','--bg-grad-top':'#f9f8f5','--surface':'#ffffff','--surface-2':'#fbfaf7','--surface-3':'#f4f2ee','--surface-4':'#eeebe6','--hover':'#f6f4f0','--soft-2':'#efede8','--seg-bg':'#efede8',
+        '--line':'#e4e1db','--line-2':'#d1cdc5','--line-hover':'#bab5ab','--tx':'#171614','--tx-2':'#5a5752','--tx-3':'#8c8982',
+        '--acc':'#b3342b','--acc-2':'#8c251e','--acc-soft':'#f7e9e7','--on-acc':'#fffaf8','--acc-rgb':'179,52,43',
+        '--sub':'#5f5c58','--sub-soft':'#efedea','--sub-rgb':'95,92,88','--red':'#b3342b','--red-rgb':'179,52,43',
+        '--shadow-rgb':'25,22,18','--map-bg':'#eef0ea','--map-line':'#dfe2dc','--scroll':'#d6d2cb','--scroll-2':'#c7c2b9','--boot-bar':'#e8e4dd','--hl':'#1b1a18',
+        '--ch-grid':'#e8e5df','--ch-axis':'#8c8982','--ch-band':'#f0ede8','--ch-band2':'#e9e5df','--ch-line':'#1b1a18','--ch-cum':'#5a5752','--ch-cap':'#b3342b',
+        '--ch-marker':'#b3342b','--ch-marker-line':'#c98b84','--ch-marker-text':'#8c251e','--ch-bar1':'#1b1a18','--ch-bar2':'#b9b4ac','--ch-hl':'#b3342b','--ch-hl-text':'#8c251e','--ch-val':'#2a2825','--ch-lab':'#706d68',
+        '--ch-inv1':'#4c4a46','--ch-inv2':'#c8c3ba','--ch-inv-val':'#2e2c29','--ch-city1':'#1b1a18','--ch-city2':'#b9b4ac','--ch-dec1':'#6c6862','--ch-dec2':'#c9c5bd','--ch-zone1':'#4b4945','--ch-zone2':'#c2beb6',
+        '--ch-pie-other':'#d0ccc4','--ch-pie-text':'#171614','--ch-pie-sub':'#8c8982',
+        '--st1':'#1b1a18','--st2':'#8a837a','--st3':'#d8d1c7','--st4':'#b3342b','--on1':'#fbf9f5','--on2':'#fffaf5','--on3':'#1d1b18','--on4':'#fff8f5','--st-track':'#ece9e4',
+        '--ch-matrix':'#b3342b','--ch-matrix-null':'#f0ede8','--ch-matrix-text':'#171614'
+      }
+    },
+    /* G · 摩卡奶油：Aesop / 高端酒店式深咖棕 + 奶油白 + 焦糖，暗色但温暖 */
+    mocha: {
+      name: '摩卡奶油',
+      ref: 'Aesop · Aman · Maison Editorial',
+      desc: '深意式浓缩咖啡底、奶油白文字与焦糖色，暗色里最温暖克制的一版。',
+      vars: {
+        '--scheme':'dark','--bg':'#14110e','--bg-grad-top':'#191511','--surface':'#1c1814','--surface-2':'#211c17','--surface-3':'#28221c','--surface-4':'#2e2720','--hover':'#241f19','--soft-2':'#29231c','--seg-bg':'#29231c',
+        '--line':'rgba(255,255,255,.09)','--line-2':'rgba(255,255,255,.15)','--line-hover':'rgba(255,255,255,.22)','--tx':'#f1e9dd','--tx-2':'#b3a696','--tx-3':'#837768',
+        '--acc':'#c89a66','--acc-2':'#dfb688','--acc-soft':'rgba(200,154,102,.14)','--on-acc':'#1d140c','--acc-rgb':'200,154,102',
+        '--sub':'#a58a86','--sub-soft':'rgba(165,138,134,.14)','--sub-rgb':'165,138,134','--red':'#d98d7c','--red-rgb':'217,141,124',
+        '--shadow-rgb':'0,0,0','--map-bg':'#ecebe8','--map-line':'#d8d6d0','--scroll':'#322b24','--scroll-2':'#3e352c','--boot-bar':'#231e19','--hl':'#f1e9dd',
+        '--ch-grid':'rgba(255,255,255,.09)','--ch-axis':'#82776b','--ch-band':'rgba(200,154,102,.08)','--ch-band2':'rgba(200,154,102,.05)','--ch-line':'#c89a66','--ch-cum':'#d9b78f','--ch-cap':'#a58a86',
+        '--ch-marker':'#c89a66','--ch-marker-line':'rgba(200,154,102,.55)','--ch-marker-text':'#e3c39c','--ch-bar1':'#c89a66','--ch-bar2':'#5c4634','--ch-hl':'#f1e9dd','--ch-hl-text':'#f1e9dd','--ch-val':'#e7ded1','--ch-lab':'#9a8e80',
+        '--ch-inv1':'#a58a86','--ch-inv2':'#594a49','--ch-inv-val':'#dac3c1','--ch-city1':'#c89a66','--ch-city2':'#5c4634','--ch-dec1':'#c2a184','--ch-dec2':'#5e4b3b','--ch-zone1':'#b39b84','--ch-zone2':'#54453a',
+        '--ch-pie-other':'#3d3832','--ch-pie-text':'#f1e9dd','--ch-pie-sub':'#94897b',
+        '--st1':'#c89a66','--st2':'#a58a86','--st3':'#9f8170','--st4':'#e6dac8','--on1':'#1d140c','--on2':'#17110f','--on3':'#fff7ef','--on4':'#1c160f','--st-track':'#2a231c',
+        '--ch-matrix':'#c89a66','--ch-matrix-null':'#231e19','--ch-matrix-text':'#f1e9dd'
+      }
+    },
+    /* H · 雾蓝陶土：冷雾蓝灰底 + 深石板蓝 + 陶土橙，冷静中带一点手作温度 */
+    fog: {
+      name: '雾蓝陶土',
+      ref: 'Basecamp · 37signals · Scandinavian Editorial',
+      desc: '雾蓝灰底、深石板蓝与陶土橙，比纯蓝多手作温度，比暖纸多冷静感。',
+      vars: {
+        '--scheme':'light','--bg':'#eef1f4','--bg-grad-top':'#f3f5f7','--surface':'#ffffff','--surface-2':'#fafbfc','--surface-3':'#f3f5f7','--surface-4':'#eaeef2','--hover':'#f5f7f9','--soft-2':'#edf0f3','--seg-bg':'#edf0f3',
+        '--line':'#e0e5ea','--line-2':'#cbd3db','--line-hover':'#b4bfca','--tx':'#1e2a35','--tx-2':'#586672','--tx-3':'#87949f',
+        '--acc':'#b65f45','--acc-2':'#914831','--acc-soft':'#f7ebe6','--on-acc':'#fffaf7','--acc-rgb':'182,95,69',
+        '--sub':'#4d6f8c','--sub-soft':'#eaf0f5','--sub-rgb':'77,111,140','--red':'#b65f45','--red-rgb':'182,95,69',
+        '--shadow-rgb':'22,32,42','--map-bg':'#edf0f3','--map-line':'#dbe1e7','--scroll':'#d2d9e0','--scroll-2':'#c2cbd4','--boot-bar':'#e2e8ed','--hl':'#233240',
+        '--ch-grid':'#e4e9ee','--ch-axis':'#8a97a2','--ch-band':'#eef1f4','--ch-band2':'#e6ebf0','--ch-line':'#233240','--ch-cum':'#4d6f8c','--ch-cap':'#b65f45',
+        '--ch-marker':'#b65f45','--ch-marker-line':'#d49c89','--ch-marker-text':'#914831','--ch-bar1':'#233240','--ch-bar2':'#aebdca','--ch-hl':'#b65f45','--ch-hl-text':'#914831','--ch-val':'#2c3944','--ch-lab':'#73818d',
+        '--ch-inv1':'#4d6f8c','--ch-inv2':'#bfd0de','--ch-inv-val':'#35536b','--ch-city1':'#233240','--ch-city2':'#aebdca','--ch-dec1':'#6b7a88','--ch-dec2':'#c5ced7','--ch-zone1':'#4d6f8c','--ch-zone2':'#b8cfdd',
+        '--ch-pie-other':'#cbd3db','--ch-pie-text':'#1e2a35','--ch-pie-sub':'#87949f',
+        '--st1':'#233240','--st2':'#7b8e9f','--st3':'#c5d2dd','--st4':'#b65f45','--on1':'#f9fbfc','--on2':'#13202b','--on3':'#18232d','--on4':'#fff8f4','--st-track':'#e8edf1',
+        '--ch-matrix':'#4d6f8c','--ch-matrix-null':'#e9eef3','--ch-matrix-text':'#1e2a35'
+      }
     }
   };
-  const order = ['snow', 'paper', 'lilac', 'obsidian'];
+  const order = ['snow', 'paper', 'lilac', 'obsidian', 'coral', 'ink', 'mocha', 'fog'];
   const params = new URLSearchParams(location.search);
   let saved = null;
   try { saved = localStorage.getItem('wqdTheme'); } catch (e) {}
