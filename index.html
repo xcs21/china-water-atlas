@@ -27,7 +27,12 @@
         <p class="sub">1949—2026 · 县级单元 · 年降水量作底 · 建设强度定深浅</p>
       </div>
     </div>
-    <div id="kpis"></div>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="#stockCharts">存量结构</a>
+      <a href="#stage">地图</a>
+      <a href="#charts">图集统计</a>
+      <a href="#overview">全国统计</a>
+    </nav>
     <div id="search">
       <input id="q" type="search" placeholder="查找县 / 市 / 区…" autocomplete="off">
       <div id="hits"></div>
@@ -92,6 +97,10 @@
       <div class="ovstate" id="ovState" hidden aria-live="polite"></div>
     </section>
   </aside>
+
+  <section id="snapshot" aria-label="关键数字">
+    <div id="kpis"></div>
+  </section>
 
   <section id="stockCharts" aria-label="存量与结构">
     <div class="chd">
