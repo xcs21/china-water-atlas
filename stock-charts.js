@@ -18,8 +18,8 @@
       host.innerHTML = '<div class="empty">存量统计序列未提供</div>';
       return;
     }
-    const C = {teal:'#2f4f68', teal2:'#8fa6b8', teal3:'#c5d2de', gold:'#5d7a92', ink:'#1a2530', mute:'#5f6d79', faint:'#8b97a1', track:'#edf0f3', line:'rgba(24,34,44,.14)'};
-    const pct = (a, b) => (a / b * 100).toFixed(1);
+    const V = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const C = {teal:V('--st1'), teal2:V('--st2'), teal3:V('--st3'), gold:V('--st4'), ink:V('--tx'), mute:V('--tx-2'), faint:V('--tx-3'), track:V('--st-track'), line:V('--line'), on1:V('--on1'), on2:V('--on2'), on3:V('--on3'), on4:V('--on4'), surface:V('--surface')};    const pct = (a, b) => (a / b * 100).toFixed(1);
     const chg = (a, b) => (a - b) / b * 100;
     const sp = v => (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%';
     const svg = (w, h, body, label) => `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${esc(label)}">${body}</svg>`;
@@ -46,7 +46,7 @@
       s += `<path d="${line}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
       data.forEach((d, i) => {
         const [x, y] = pts[i];
-        if (d.label) s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="#ffffff"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="#ffffff" stroke="${color}" stroke-width="2"/>`;
+        if (d.label) s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${C.surface}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${C.surface}" stroke="${color}" stroke-width="2"/>`;
         else s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="${color}"/>`;
         if (d.label) {
           const lx = i === 0 ? x - 2 : i === data.length - 1 ? x + 2 : x;
@@ -80,7 +80,7 @@
     let s2 = '';
     sizes.forEach((d, i) => {
       const y = top2 + i * rowH, bh = 24, isCount = d.k.endsWith('座数');
-      const segs = [{n:'大型', v:d.a, color:C.gold, txt:'#f7fafc'}, {n:'中型', v:d.b, color:C.teal2, txt:'#13202b'}, {n:'小型', v:d.c, color:C.teal, txt:'#f7fafc'}];
+      const segs = [{n:'大型', v:d.a, color:C.gold, txt:C.on4}, {n:'中型', v:d.b, color:C.teal2, txt:C.on2}, {n:'小型', v:d.c, color:C.teal, txt:C.on1}];
       const ps = segs.map(g => g.v / d.tot * 100);
       s2 += `<text x="${lx - 10}" y="${y + 16.5}" text-anchor="end" style="fill:${C.mute};font-size:11.5px">${d.k}</text>`;
       s2 += `<rect x="${lx}" y="${y}" width="${bw2}" height="${bh}" rx="4" fill="${C.track}"/>`;
@@ -93,7 +93,7 @@
       });
       if (isCount) {
         s2 += `<text x="${lx}" y="${y - 6}" style="fill:${C.mute};font-size:10.5px">大型 ${ps[0].toFixed(1)}% · 中型 ${ps[1].toFixed(1)}%</text>`;
-        s2 += `<text x="${(lx + bw2 - 10).toFixed(1)}" y="${y + 16.5}" text-anchor="end" style="fill:#f7fafc;font-size:11px;font-weight:600">小型 ${ps[2].toFixed(1)}%</text>`;
+        s2 += `<text x="${(lx + bw2 - 10).toFixed(1)}" y="${y + 16.5}" text-anchor="end" style="fill:${C.on1};font-size:11px;font-weight:600">小型 ${ps[2].toFixed(1)}%</text>`;
       }
     });
     const h2 = top2 + sizes.length * rowH + 2;
@@ -142,7 +142,7 @@
     s4 += `<text class="tn" x="${w4}" y="40" text-anchor="end" style="fill:${C.gold};font-size:15px;font-weight:600">${fmt(P.reinforced)} ÷ ${fmt(P.built)} ≈ ${Math.round(ratio)}</text>`;
     s4 += `<text x="0" y="80" style="fill:${C.mute};font-size:11.5px">实施病险水库除险加固（座）</text>`;
     s4 += `<rect x="0" y="88" width="${maxW4}" height="20" rx="4" fill="${C.teal}" data-tip="实施病险水库除险加固 ${fmt(P.reinforced)} 座"/>`;
-    s4 += `<text class="tn" x="${maxW4 - 10}" y="103" text-anchor="end" style="fill:#f7fafc;font-size:13px;font-weight:600">${fmt(P.reinforced)} 座</text>`;
+    s4 += `<text class="tn" x="${maxW4 - 10}" y="103" text-anchor="end" style="fill:${C.on1};font-size:13px;font-weight:600">${fmt(P.reinforced)} 座</text>`;
     s4 += `<text x="0" y="130" style="fill:${C.faint};font-size:10.5px">“十四五”期间（2021—2025 年）</text>`;
     const c4 = `<div class="stock-card">
       <h3 class="stock-title">“十四五”：新建大中型水库 ${fmt(P.built)} 座，除险加固 ${fmt(P.reinforced)} 座</h3>
@@ -162,7 +162,7 @@
       const cx = l5 + slot * (i + .5), y = bottom5 - d.n / max5 * (bottom5 - top5);
       const hi = d.years === 6, col = hi ? C.teal : C.gold;
       s5 += `<line x1="${cx.toFixed(1)}" y1="${bottom5}" x2="${cx.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-opacity=".38" stroke-width="1.5"/>`;
-      s5 += `<circle cx="${cx.toFixed(1)}" cy="${y.toFixed(1)}" r="${hi ? 5.4 : 4.6}" fill="#ffffff" stroke="${col}" stroke-width="2"/>`;
+      s5 += `<circle cx="${cx.toFixed(1)}" cy="${y.toFixed(1)}" r="${hi ? 5.4 : 4.6}" fill="${C.surface}" stroke="${col}" stroke-width="2"/>`;
       if (hi) s5 += `<circle cx="${cx.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="${col}"/>`;
       s5 += `<text class="tn" x="${cx.toFixed(1)}" y="${(y - 12).toFixed(1)}" text-anchor="middle" style="fill:${hi ? C.ink : C.mute};font-size:${hi ? 12 : 11}px;font-weight:${hi ? 650 : 500}">${fmt(d.n)}</text>`;
       s5 += `<text x="${cx.toFixed(1)}" y="${bottom5 + 19}" text-anchor="middle" style="fill:${C.mute};font-size:11px">${d.years} 年</text>`;

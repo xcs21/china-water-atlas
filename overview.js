@@ -4,6 +4,7 @@
   const N = window.WQD?.national || window.national || {};
   const O = N.overview || N;
   const $ = id => document.getElementById('ov-' + id);
+  const V = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const num = v => typeof v === 'number' && Number.isFinite(v) ? v : null;
   const fmt = v => num(v) === null ? '—' : v.toLocaleString('zh-CN', {maximumFractionDigits: 3});
@@ -21,7 +22,8 @@
     return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${esc(label)}">${body}</svg>`;
   }
   function bands(x, dx, top, height, labels = true) {
-    return plans.map(([label, a, b], i) => `<rect x="${x(a)}" y="${top}" width="${dx*(b-a+1)}" height="${height}" fill="${i%2?'#5d7f9c':'#b7c5d2'}" opacity="${i%2?'.075':'.055'}"/>${labels?`<text class="band-lbl" x="${x((a+b+1)/2)}" y="${top+15}" text-anchor="middle">${label}</text>`:''}`).join('');
+    const b1=V('--ch-band'), b2=V('--ch-band2');
+    return plans.map(([label, a, b], i) => `<rect x="${x(a)}" y="${top}" width="${dx*(b-a+1)}" height="${height}" fill="${i%2?b1:b2}" opacity=".9"/>${labels?`<text class="band-lbl" x="${x((a+b+1)/2)}" y="${top+15}" text-anchor="middle">${label}</text>`:''}`).join('');
   }
   function yearAxis(x, bottom, start = 1949, end = 2026) {
     const years = [start];
@@ -146,7 +148,7 @@
       s+=`<text x="144" y="${40+cellh*i+26}" text-anchor="end">${esc(r)}</text>`;
       raw.columns.forEach((c,j)=>{
         const v=num(raw.values[i]?.[j]),x=160+j*cellw,y=40+i*cellh;
-        s+=`<rect x="${x}" y="${y}" width="${cellw-3}" height="${cellh-3}" fill="${v===null?'#eef1f4':'#2f4f68'}" fill-opacity="${v===null?'1':.08+Math.max(0,v)/max*.52}"/><text class="tn" x="${x+cellw/2}" y="${y+28}" text-anchor="middle" style="fill:${v!==null&&v>max*.5?'#ffffff':'#17212a'}">${fmt(v)}</text>`;
+        s+=`<rect x="${x}" y="${y}" width="${cellw-3}" height="${cellh-3}" fill="${v===null?V('--ch-matrix-null'):V('--ch-matrix')}" fill-opacity="${v===null?'1':.07+Math.max(0,v)/max*.45}"/><text class="tn" x="${x+cellw/2}" y="${y+28}" text-anchor="middle" style="fill:${v===null?V('--tx-3'):V('--ch-matrix-text')}">${fmt(v)}</text>`;
       });
     });
     $('zone').innerHTML=wrapSVG(w,h,s,'源文件干湿分区记录覆盖矩阵');
