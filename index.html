@@ -30,7 +30,7 @@
       <div id="hits"></div>
     </div>
     <div class="topact">
-      <a class="ghost" href="national.html">全国总览</a>
+      <a class="ghost" href="#overview">全国总览</a>
       <button class="ghost" id="btnAbout">数据说明</button>
       <button class="ghost" id="btnFull" title="全屏">⤢</button>
     </div>
@@ -79,58 +79,13 @@
     </section>
   </aside>
 
-  <section id="charts" aria-label="统计图表">
+  <section id="stockCharts" aria-label="存量与结构">
     <div class="chd">
-      <span class="cttl">统计图表</span>
-      <div class="chtabs" role="tablist" aria-label="图表主题">
-        <button class="chtab on" id="tabStock" type="button" role="tab" aria-selected="true" aria-controls="stockGrid">存量与结构</button>
-        <button class="chtab" id="tabAtlas" type="button" role="tab" aria-selected="false" aria-controls="chGrid">县域图集</button>
-      </div>
-      <span class="csub" id="chSub">全国统计公报口径 · 不随地图筛选联动</span>
-      <button class="mini" id="chToggle" aria-expanded="true" aria-controls="stockGrid chGrid">收起</button>
+      <span class="cttl">存量与结构</span>
+      <span class="csub">全国统计公报口径 · 不随地图筛选联动</span>
     </div>
-    <div class="sgrid" id="stockGrid" role="tabpanel" aria-labelledby="tabStock">
-      <div id="stock" class="stock-grid"></div>
-      <div class="stock-src">数据来自水利部《全国水利发展统计公报》2013、2016、2017，《2025年全国水利建设统计分析》，2026 年全国水利工作会议，以及 2021—2026 年度除险加固项目责任人名单（图集汇总）。小型水库数据由总数减大型、中型得出。</div>
-    </div>
-    <div class="cgrid" id="chGrid" role="tabpanel" aria-labelledby="tabAtlas" hidden>
-      <div class="cbox">
-        <div class="clab"><b>折线图 · 有年份记录年度趋势</b><span id="chLineN"></span></div>
-        <div id="chLine" class="csvg"></div>
-      </div>
-      <div class="cbox">
-        <div class="clab"><b id="chBarLab">柱状图 · 省级对比</b><span id="chBarN">有年份记录（条）· 当前时段</span></div>
-        <div id="chBar" class="csvg"></div>
-      </div>
-      <div class="cbox">
-        <div class="clab"><b>环形图 · 设施类型构成</b><span id="chPieN">去重设施 · 全部已收录</span></div>
-        <div id="chPie" class="csvg"></div>
-      </div>
-      <div class="cbox">
-        <div class="clab"><b>折线图 · 累计有年份记录</b><span id="chCumN"></span></div>
-        <div id="chCum" class="csvg"></div>
-      </div>
-      <div class="cbox">
-        <div class="clab"><b>折线图 · 年度披露库容</b><span id="chCapN"></span></div>
-        <div id="chCap" class="csvg"></div>
-      </div>
-      <div class="cbox">
-        <div class="clab"><b id="chBarInvLab">柱状图 · 省级披露投资</b><span id="chBarInvN">已披露投资（亿元）· 当前时段</span></div>
-        <div id="chBarInv" class="csvg"></div>
-      </div>
-      <div class="cbox">
-        <div class="clab"><b>柱状图 · 地级市对比（前 8）</b><span id="chCityN">有年份记录（条）· 当前时段</span></div>
-        <div id="chCity" class="csvg"></div>
-      </div>
-      <div class="cbox">
-        <div class="clab"><b>柱状图 · 年代分布</b><span id="chDecN"></span></div>
-        <div id="chDec" class="csvg"></div>
-      </div>
-      <div class="cbox">
-        <div class="clab"><b>柱状图 · 干湿分区</b><span id="chZoneN">有年份记录（条）· 按县城年降水量</span></div>
-        <div id="chZone" class="csvg"></div>
-      </div>
-    </div>
+    <div id="stock" class="stock-grid"></div>
+    <div class="stock-src">数据来自水利部《全国水利发展统计公报》2013、2016、2017，《2025年全国水利建设统计分析》，2026 年全国水利工作会议，以及 2021—2026 年度除险加固项目责任人名单（图集汇总）。小型水库数据由总数减大型、中型得出。</div>
   </section>
 
   <main id="stage">
@@ -181,6 +136,86 @@
     </div>
   </main>
 
+  <section id="charts" aria-label="图集统计">
+    <div class="chd">
+      <span class="cttl">图集统计</span>
+      <span class="csub" id="chSub"></span>
+    </div>
+    <div class="cgrid" id="chGrid">
+      <div class="cbox">
+        <div class="clab"><b>折线图 · 有年份记录年度趋势</b><span id="chLineN"></span></div>
+        <div id="chLine" class="csvg"></div>
+      </div>
+      <div class="cbox">
+        <div class="clab"><b id="chBarLab">柱状图 · 省级对比</b><span id="chBarN">有年份记录（条）· 当前时段</span></div>
+        <div id="chBar" class="csvg"></div>
+      </div>
+      <div class="cbox">
+        <div class="clab"><b>环形图 · 设施类型构成</b><span id="chPieN">去重设施 · 全部已收录</span></div>
+        <div id="chPie" class="csvg"></div>
+      </div>
+      <div class="cbox">
+        <div class="clab"><b>折线图 · 累计有年份记录</b><span id="chCumN"></span></div>
+        <div id="chCum" class="csvg"></div>
+      </div>
+      <div class="cbox">
+        <div class="clab"><b>折线图 · 年度披露库容</b><span id="chCapN"></span></div>
+        <div id="chCap" class="csvg"></div>
+      </div>
+      <div class="cbox">
+        <div class="clab"><b id="chBarInvLab">柱状图 · 省级披露投资</b><span id="chBarInvN">已披露投资（亿元）· 当前时段</span></div>
+        <div id="chBarInv" class="csvg"></div>
+      </div>
+      <div class="cbox">
+        <div class="clab"><b>柱状图 · 地级市对比（前 8）</b><span id="chCityN">有年份记录（条）· 当前时段</span></div>
+        <div id="chCity" class="csvg"></div>
+      </div>
+      <div class="cbox">
+        <div class="clab"><b>柱状图 · 年代分布</b><span id="chDecN"></span></div>
+        <div id="chDec" class="csvg"></div>
+      </div>
+      <div class="cbox">
+        <div class="clab"><b>柱状图 · 干湿分区</b><span id="chZoneN">有年份记录（条）· 按县城年降水量</span></div>
+        <div id="chZone" class="csvg"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview" aria-label="全国统计总览">
+    <div class="ovhd">
+      <h2>全国统计总览 <span class="dot">·</span> <span class="num">1949—2026</span></h2>
+      <p class="caliber">数据来自公开名录、维基数据与地方文件逐字摘录。年份只取源文件字面所载的建成/开工年，未做任何推断。名单类记录的年份为列入年度。</p>
+    </div>
+    <div class="grid">
+      <section class="card wide" id="ov-sec-rhythm">
+        <div class="card-hd"><h2>年代节奏</h2><span class="sub" id="ov-rhythm-sub"></span></div>
+        <div id="ov-rhythm"></div>
+        <div class="legend" id="ov-plan-legend"></div>
+      </section>
+
+      <section class="card wide" id="ov-sec-series">
+        <div class="card-hd"><h2>全国统计序列</h2><span class="sub">按源文件披露年份逐点绘制，缺年留空，不插值</span></div>
+        <div id="ov-series" class="series-grid"></div>
+      </section>
+
+      <section class="card" id="ov-sec-prov">
+        <div class="card-hd"><h2>省级对比</h2><span class="sub">点击表头切换排序指标</span></div>
+        <div id="ov-prov"></div>
+      </section>
+
+      <section class="card" id="ov-sec-type">
+        <div class="card-hd"><h2>设施类型构成</h2><span class="sub" id="ov-type-sub"></span></div>
+        <div id="ov-types"></div>
+      </section>
+
+      <section class="card wide" id="ov-sec-zone">
+        <div class="card-hd"><h2>干湿分区 × 记录覆盖</h2><span class="sub" id="ov-zone-sub"></span></div>
+        <div id="ov-zone"></div>
+      </section>
+    </div>
+    <div class="ov-src" id="ov-srcs"></div>
+  </section>
+
   <section id="drawer" aria-label="县级设施明细">
     <button id="drawerClose" class="x">✕</button>
     <div id="drawerBody"></div>
@@ -209,8 +244,10 @@ addEventListener("unhandledrejection",function(e){var r=e.reason||{};document.ge
 <script src="data/summary.js"></script>
 <script src="data/provs.js"></script>
 <script src="data/minglu_meta.js"></script>
+<script src="data/national.js"></script>
 <script src="data/stock.js"></script>
 <script src="stock-charts.js"></script>
+<script src="overview.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
