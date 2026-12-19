@@ -9,8 +9,10 @@
   --soft:var(--surface-3); --gold:var(--sub); --gold-soft:var(--sub-soft); --teal:var(--acc); --brass:var(--sub);
   --sage:var(--acc); --denim:var(--acc); --clay:var(--sub);
   --shadow:0 16px 40px rgba(var(--shadow-rgb), .10);
-  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
-  --num:"Noto Serif","Palatino Linotype","Book Antiqua",Georgia,serif;
+  --serif:"Times New Roman","MiSans VF","MiSans","PingFang SC","Microsoft YaHei",serif;
+  --num:"Times New Roman","MiSans VF","MiSans",serif;
+  --sans:"Times New Roman","MiSans VF","MiSans","PingFang SC","Microsoft YaHei",serif;
+  --disp:"Times New Roman","MiSans VF","MiSans","PingFang SC","Microsoft YaHei",serif;
 }
 
 html{background:var(--bg);color-scheme:var(--scheme)}
@@ -18,8 +20,11 @@ body{
   background:linear-gradient(180deg,var(--bg-grad-top) 0%,var(--bg) 100%);
   background-attachment:fixed;
   color:var(--tx);
+  font-family:var(--sans);
   font-size:13px;
 }
+svg text{font-family:var(--sans)}
+.tn,.num,td.n,.kpi b,.kpi b small{font-family:var(--num)}
 ::selection{background:var(--acc-soft);color:var(--tx)}
 *{scrollbar-color:var(--scroll) transparent}
 

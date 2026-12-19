@@ -2347,7 +2347,7 @@ function aboutHTML() {
     "<li>降水量来自 NASA POWER / MERRA-2 长期气候态，县城位置取点后用指数距离权重插值与平滑生成 0.1° 展示栅格。它是气候示意场，不是县域观测平均或工程施工当年的降水；本项目未验证其与雨量站的误差。</li>" +
     "<li><b>台湾省是省级轮廓代位单元</b>：DataV.GeoAtlas 不发布台湾的县级界线，Overpass 与 OSM REST 本轮也未能重建出可用的 22 个县市面，" +
       "故全岛记为一格。该格的深浅是全岛汇总，不能读作某一个县市的强度（香港 18 区、澳门 8 堂区有正常区划面，不受此限）。</li>" +
-    "<li>每条记录都保留 source_url，点击明细表中的名称可跳转核验。</li></ul>" +    "<h5>底图与版权</h5><p>县级边界来自阿里云 DataV.GeoAtlas（原始数据为民政部行政区划）；设施点来自 Wikidata（CC BY-SA）、OpenStreetMap（ODbL）与水利部等公开名录；降水来自 NASA POWER。本图集为研究性整理，非法定图件。</p>";
+    "<li>每条记录都保留 source_url，点击明细表中的名称可跳转核验。</li></ul>" +    "<h5>底图与版权</h5><p>县级边界来自阿里云 DataV.GeoAtlas（原始数据为民政部行政区划）；设施点来自 Wikidata（CC BY-SA）、OpenStreetMap（ODbL）与水利部等公开名录；降水来自 NASA POWER。本图集为研究性整理，非法定图件。字体：中文使用小米 MiSans（遵循《MiSans 字体知识产权许可协议》），数字与西文使用 Times New Roman。</p>";
 }
 
 window.addEventListener("resize", () => {
