@@ -165,4 +165,12 @@
   root.dataset.theme = pick;
   for (const [k, v] of Object.entries(theme.vars)) root.style.setProperty(k, v);
   window.WQTheme = {name: pick, order, themes: THEMES};
+
+  /* UI 布局变体：?ui=editorial|swiss|plates|console|soft，样式在 ui.css */
+  const UIS = ['editorial', 'swiss', 'plates', 'console', 'soft'];
+  let savedUi = null;
+  try { savedUi = localStorage.getItem('wqdUI'); } catch (e) {}
+  const ui = UIS.includes(params.get('ui')) ? params.get('ui') : (UIS.includes(savedUi) ? savedUi : 'editorial');
+  root.dataset.ui = ui;
+  window.WQUI = {name: ui, order: UIS};
 })();
