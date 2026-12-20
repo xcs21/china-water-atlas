@@ -133,13 +133,12 @@
       <div class="stock-note">2016 至 2025 年，单站平均装机 = 装机 ÷ 座数。</div>
     </div>`;
 
-    const P = S.plan145, ratio = P.reinforced / P.built;
+    const P = S.plan145;
     const w4 = 640, h4 = 136, maxW4 = 606;
     let s4 = `<text x="0" y="17" style="fill:${C.mute};font-size:11.5px">新建大中型水库（座）</text>`;
     s4 += `<rect x="0" y="25" width="${maxW4}" height="20" rx="4" fill="${C.track}"/>`;
     s4 += `<rect x="0" y="25" width="6" height="20" rx="2" fill="${C.gold}" data-tip="新建大中型水库 ${fmt(P.built)} 座"/>`;
     s4 += `<text class="tn" x="16" y="40" style="fill:${C.ink};font-size:13px;font-weight:600">${fmt(P.built)} 座</text>`;
-    s4 += `<text class="tn" x="${w4}" y="40" text-anchor="end" style="fill:${C.gold};font-size:15px;font-weight:600">${fmt(P.reinforced)} ÷ ${fmt(P.built)} ≈ ${Math.round(ratio)}</text>`;
     s4 += `<text x="0" y="80" style="fill:${C.mute};font-size:11.5px">实施病险水库除险加固（座）</text>`;
     s4 += `<rect x="0" y="88" width="${maxW4}" height="20" rx="4" fill="${C.teal}" data-tip="实施病险水库除险加固 ${fmt(P.reinforced)} 座"/>`;
     s4 += `<text class="tn" x="${maxW4 - 10}" y="103" text-anchor="end" style="fill:${C.on1};font-size:13px;font-weight:600">${fmt(P.reinforced)} 座</text>`;

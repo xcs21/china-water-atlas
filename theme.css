@@ -791,3 +791,17 @@ input[type=range]{accent-color:var(--acc)}
 
 @media (max-width:1280px){#stockCharts .stock-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:420px){.stock-pair{grid-template-columns:1fr;gap:16px}}
+
+/* 全国统计总览 · 稀疏披露序列的双点对比 */
+#overview .pp-item .pp-compare{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px 14px;margin:18px 0 10px}
+#overview .pp-cell{display:flex;flex-direction:column;gap:5px;min-width:0}
+#overview .pp-cell b{font-family:var(--num);font-size:30px;font-weight:400;line-height:1;color:var(--tx);font-variant-numeric:lining-nums tabular-nums}
+#overview .pp-cell span{font-size:10.5px;color:var(--tx-3);letter-spacing:.03em}
+#overview .pp-arrow{color:var(--tx-3);font-size:14px;line-height:1;padding-bottom:17px}
+#overview .pp-delta{display:flex;flex-direction:column;gap:5px;margin-left:auto;text-align:right}
+#overview .pp-delta b{font-family:var(--num);font-size:22px;font-weight:400;line-height:1.1;color:var(--acc)}
+#overview .pp-delta span{font-size:10.5px;color:var(--tx-3);letter-spacing:.03em}
+@media (max-width:420px){
+  #overview .pp-cell b{font-size:25px}
+  #overview .pp-delta b{font-size:19px}
+}

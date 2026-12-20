@@ -208,7 +208,7 @@
   <section id="overview" aria-label="全国统计总览">
     <div class="ovhd">
       <h2>全国统计总览 <span class="dot">·</span> <span class="num">1949—2026</span></h2>
-      <p class="caliber">数据来自公开名录、维基数据与地方文件逐字摘录。年份只取源文件字面所载的建成/开工年，未做任何推断。名单类记录的年份为列入年度。</p>
+      <p class="caliber">年度节奏统计名录与维基数据中带明确年份的记录（含名单列入年）；统计序列取自水利部历年全国水利发展统计公报与全国水利建设统计分析，只画公报披露年份，缺年留空，不插值、不补数。</p>
     </div>
     <div class="grid">
       <section class="card wide" id="ov-sec-rhythm">
@@ -218,23 +218,8 @@
       </section>
 
       <section class="card wide" id="ov-sec-series">
-        <div class="card-hd"><h2>全国统计序列</h2><span class="sub">按源文件披露年份逐点绘制，缺年留空，不插值</span></div>
+        <div class="card-hd"><h2>全国统计序列</h2><span class="sub">按公开统计公报的披露年份绘制，缺年留空，不补数</span></div>
         <div id="ov-series" class="series-grid"></div>
-      </section>
-
-      <section class="card" id="ov-sec-prov">
-        <div class="card-hd"><h2>省级对比</h2><span class="sub">点击表头切换排序指标</span></div>
-        <div id="ov-prov"></div>
-      </section>
-
-      <section class="card" id="ov-sec-type">
-        <div class="card-hd"><h2>设施类型构成</h2><span class="sub" id="ov-type-sub"></span></div>
-        <div id="ov-types"></div>
-      </section>
-
-      <section class="card wide" id="ov-sec-zone">
-        <div class="card-hd"><h2>干湿分区 × 记录覆盖</h2><span class="sub" id="ov-zone-sub"></span></div>
-        <div id="ov-zone"></div>
       </section>
     </div>
     <div class="ov-src" id="ov-srcs"></div>
