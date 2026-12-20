@@ -170,7 +170,7 @@
   const UIS = ['editorial', 'swiss', 'plates', 'console', 'soft'];
   let savedUi = null;
   try { savedUi = localStorage.getItem('wqdUI'); } catch (e) {}
-  const ui = UIS.includes(params.get('ui')) ? params.get('ui') : (UIS.includes(savedUi) ? savedUi : 'editorial');
+  const ui = UIS.includes(params.get('ui')) ? params.get('ui') : (UIS.includes(savedUi) ? savedUi : 'soft');
   root.dataset.ui = ui;
   window.WQUI = {name: ui, order: UIS};
 })();
