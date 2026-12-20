@@ -175,13 +175,13 @@
     </div>`;
 
     const I = S.invest2025, pNew = I.build / I.total * 100, pExp = I.expand / I.total * 100;
-    const w6 = 640, h6 = 218, cx = 160, cy = 110, ro = 78, ri = 49;
+    const w6 = 640, h6 = 218, cx = 160, cy = 108, ro = 82, ri = 53;
     const a0 = -Math.PI / 2, a1 = a0 + Math.PI * 2 * pNew / 100, a2 = a0 + Math.PI * 2;
     let s6 = `<path d="${arcPath(cx, cy, ri, ro, a0, a1)}" fill="${C.teal}" data-tip="${esc('新建 ' + fmt(I.build) + ' 亿元 · ' + pNew.toFixed(1) + '%')}"/>`;
     s6 += `<path d="${arcPath(cx, cy, ri, ro, a1, a2)}" fill="${C.gold}" data-tip="${esc('改扩建等 ' + fmt(I.expand) + ' 亿元 · ' + pExp.toFixed(1) + '%')}"/>`;
-    s6 += `<text class="tn" x="${cx}" y="${cy + 2}" text-anchor="middle" style="fill:${C.ink};font-size:21px;font-weight:600">${fmt(I.total)}</text>`;
+    /* 圆心只放总额与单位，年份与标题一律放在图外，避免任何文字压到圆环上 */
+    s6 += `<text class="tn" x="${cx}" y="${cy + 1}" text-anchor="middle" style="fill:${C.ink};font-size:22px;font-weight:600">${fmt(I.total)}</text>`;
     s6 += `<text x="${cx}" y="${cy + 20}" text-anchor="middle" style="fill:${C.mute};font-size:11px">亿元</text>`;
-    s6 += `<text x="${cx}" y="${cy + 38}" text-anchor="middle" style="fill:${C.faint};font-size:10.5px">2025 年水利投资</text>`;
     const lx6 = 300;
     s6 += `<rect x="${lx6}" y="52" width="10" height="10" rx="2" fill="${C.teal}"/><text x="${lx6 + 18}" y="62" style="fill:${C.mute};font-size:12.5px">新建</text>`;
     s6 += `<text class="tn" x="${lx6}" y="94" style="fill:${C.ink};font-size:18px;font-weight:600">${fmt(I.build)} <tspan style="font-size:11.5px;font-weight:400;fill:${C.mute}">亿元</tspan></text>`;

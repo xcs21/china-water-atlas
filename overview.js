@@ -30,7 +30,7 @@
   function yearAxis(x, bottom, start = 1949, end = 2026) {
     const years = [start];
     const gap = Math.max(3, Math.round((end-start)/25));
-    for (let y = Math.ceil((start+1)/10)*10; y < end; y += 10) if (y-start >= gap && end-y >= gap) years.push(y);
+    for (let y = Math.ceil((start+1)/10)*10; y < end; y += 10) if (y-start >= gap && end-y >= gap && Math.abs(x(end)-x(y)) >= 46) years.push(y);
     if (end !== start) years.push(end);
     return years.map(y => `<text class="tn" x="${x(y)}" y="${bottom+20}" text-anchor="middle">${y}</text>`).join('');
   }

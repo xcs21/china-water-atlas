@@ -805,3 +805,11 @@ input[type=range]{accent-color:var(--acc)}
   #overview .pp-cell b{font-size:25px}
   #overview .pp-delta b{font-size:19px}
 }
+
+/* 存量卡片：同行卡片拉伸时，图表在剩余空间里垂直居中，避免底部空一大块 */
+#stockCharts .stock-card{display:flex;flex-direction:column}
+#stockCharts .stock-card>svg{margin-top:auto;margin-bottom:auto}
+
+/* 地图控件层级低于明细抽屉，避免缩放按钮压在抽屉表格上；比例尺去掉白底方框 */
+#map .leaflet-top,#map .leaflet-bottom{z-index:650}
+.leaflet-control-scale-line{background:transparent!important;color:var(--tx-3)!important;border-color:var(--line-2)!important;box-shadow:none;font-size:10px!important;padding:1px 5px!important}

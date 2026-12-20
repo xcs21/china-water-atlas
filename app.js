@@ -1075,6 +1075,14 @@ function drawLegend() {
 ﻿/* ---------------- 统计图表（折线 / 柱状 / 环形，共 9 张） ---------------- */
 const shortProv = n => String(n || "").replace(/(壮族自治区|回族自治区|维吾尔自治区|特别行政区|自治区|省|市)$/, "");
 const shortCity = n => String(n || "").replace(/(自治州|地区|市|盟)$/, "");
+/* 去掉自治州名里的民族字样：“红河哈尼族彝族自治州”→“红河”，避免柱下标签挤成一团。
+   维吾尔/哈萨克/柯尔克孜/蒙古 在州名里可能不带“族”，其余民族只在带“族”时剥离，避免误伤地名。 */
+const ETHNIC = /(?:维吾尔|哈萨克|柯尔克孜|蒙古)族?$|(?:塔吉克|乌孜别克|俄罗斯|塔塔尔|鄂温克|鄂伦春|达斡尔|锡伯|裕固|撒拉|东乡|保安|土家|哈尼|傈僳|景颇|拉祜|布朗|布依|仡佬|毛南|仫佬|普米|阿昌|德昂|独龙|基诺|朝鲜|回|藏|壮|苗|侗|瑶|白|傣|彝|黎|畲|水|羌|土|满|京)族$/;
+const shortArea = n => {
+  let s = shortCity(n);
+  for (let i = 0; i < 4 && ETHNIC.test(s); i++) s = s.replace(ETHNIC, "");
+  return s || shortCity(n);
+};
 const trimNm = (x, k = 4) => { x = String(x || ""); return x.length > k ? x.slice(0, k) + "…" : x; };
 /* 轴刻度 / 柱顶数值的紧凑写法：大数取整加千分位，小数保留 1–2 位有效数字 */
 const numFmt = v => v >= 100 ? Math.round(v).toLocaleString("en-US") : v >= 10 ? (Math.round(v * 10) / 10) : (Math.round(v * 100) / 100);
@@ -1194,9 +1202,11 @@ function drawYearSeries(el, y0, vals, o) {
   if (o.marker != null && o.marker >= y0 && o.marker <= y1 && !(o.skipZeroMarker && !(vals[Math.min(ny - 1, Math.max(0, o.marker - y0))] > 0))) {
     const i = Math.min(ny - 1, Math.max(0, o.marker - y0)), x = X(i), y = Y(vals[i]);
     const right = x + 4 < CW - R - 34;
+    /* 靠右端时标签放到点下方（曲线以内的空白），并加底色描边，确保不压线 */
+    const ly = right ? Math.max(T + 11, y - 6) : Math.min(T + ih - 5, y + 14);
     over += '<line x1="' + x.toFixed(1) + '" y1="' + T + '" x2="' + x.toFixed(1) + '" y2="' + (T + ih) + '" stroke="' + CH.markerLine + '" stroke-width="1" stroke-dasharray="3 3"/>' +
       '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.8" fill="' + CH.line + '"/>' +
-      '<text x="' + (right ? x + 5 : x - 5).toFixed(1) + '" y="' + Math.max(T + 11, y - 6).toFixed(1) + '" text-anchor="' + (right ? "start" : "end") + '" font-size="9.5" fill="' + CH.line + '" font-weight="600">' + f(vals[i]) + "</text>";
+      '<text x="' + (right ? x + 5 : x - 5).toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + (right ? "start" : "end") + '" font-size="9.5" fill="' + CH.line + '" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round">' + f(vals[i]) + "</text>";
   }
   const gid = "yl" + el.id;
   el.innerHTML = svgOpen(CW, H, o.aria || "年度序列") +
@@ -1292,7 +1302,10 @@ function renderGeoBars(metric) {
         if (c.ct) nm.set(k, c.ct);
         m.set(k, (m.get(k) || 0) + v(c));
       }
-      rows = [...m.entries()].map(([ad, x]) => ({ nm: nm.get(ad) || String(ad), v: x, ad }));
+      rows = [...m.entries()].map(([ad, x]) => {
+        const fn = nm.get(ad) || String(ad);
+        return { nm: fn, lab: trimNm(shortArea(fn), 4), v: x, ad };
+      });
     } else {
       title = focus.ad ? cfg.titles[2] : cfg.titles[3];
       rows = [...counties.values()].filter(c => ctOf(c.ad) === focus.ctAd).map(c => ({ nm: c.nm, v: v(c), ad: c.ad }));
@@ -1333,7 +1346,7 @@ function renderCityChart() {
       nm.set(k, c.ct);
       m.set(k, (m.get(k) || 0) + winNev(c, full));
     }
-    return [...m.entries()].map(([ad, v]) => { const fn = nm.get(ad) || String(ad); return { nm: fn, lab: trimNm(shortCity(fn), 4), v, ad }; })
+    return [...m.entries()].map(([ad, v]) => { const fn = nm.get(ad) || String(ad); return { nm: fn, lab: trimNm(shortArea(fn), 4), v, ad }; })
       .sort((a, b) => b.v - a.v).slice(0, 8);
   };
   let rows = build(false), fell = false;
@@ -1421,16 +1434,16 @@ function renderPieChart() {
   let off = 0, g = "";
   for (const [k, v] of top) {
     const frac = v / tot, dash = Math.max(0, frac * len - 1.6);
-    g += '<circle cx="' + C + '" cy="' + C + '" r="' + r + '" fill="none" stroke="' + (k === "其他类型" ? "' + CH.pieOther + '" : kindCol(k)) +
+    g += '<circle cx="' + C + '" cy="' + C + '" r="' + r + '" fill="none" stroke="' + (k === "其他类型" ? CH.pieOther : kindCol(k)) +
       '" stroke-width="' + sw + '" stroke-dasharray="' + dash.toFixed(2) + " " + len.toFixed(2) + '" stroke-dashoffset="' + (-off * len).toFixed(2) +
       '" transform="rotate(-90 ' + C + " " + C + ')"><title>' + esc(k) + " · " + v.toLocaleString() + " 座</title></circle>";
     off += frac;
   }
-  const lg = top.map(([k, v]) => '<div class="plr"><i style="background:' + (k === "其他类型" ? "' + CH.pieOther + '" : kindCol(k)) + '"></i><span>' +
+  const lg = top.map(([k, v]) => '<div class="plr"><i style="background:' + (k === "其他类型" ? CH.pieOther : kindCol(k)) + '"></i><span>' +
     esc(k) + "</span><em>" + (100 * v / tot).toFixed(1) + "%</em></div>").join("");
   el.innerHTML = '<div class="pieWrap"><svg viewBox="0 0 ' + S + " " + S + '" width="' + S + '" height="' + S + '" role="img" aria-label="设施类型构成">' + g +
     '<text x="' + C + '" y="' + (C - 1) + '" text-anchor="middle" font-size="15" font-weight="600" fill="' + CH.pieText + '">' +
-    (tot >= 10000 ? (tot / 10000).toFixed(1) + "万" : tot) + "</text>" +
+    (tot >= 10000 ? (tot / 10000).toFixed(1) + "万" : tot.toLocaleString()) + "</text>" +
     '<text x="' + C + '" y="' + (C + 13) + '" text-anchor="middle" font-size="8.5" fill="' + CH.pieSub + '">座设施</text></svg>' +
     '<div class="pieLg">' + lg + "</div></div>";
 }
